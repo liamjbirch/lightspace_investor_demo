@@ -1,0 +1,536 @@
+{
+  "passed": true,
+  "mode": "existing_local_fixture_browser_rehearsal",
+  "startedAt": "2026-11-22T14:14:15.304Z",
+  "sourceBase": "817be5622e6ed5021eb223f89239ab1cb04f7164",
+  "noRealAccountsCredentialsProvidersOrFunds": true,
+  "productionDeployed": false,
+  "actualOperatorAccepted": false,
+  "stages": [
+    {
+      "name": "Original browser login works with retained fictional identity; inactive assignment denies workspace before provisioning activation"
+    },
+    {
+      "name": "Original CSV upload rejects 51 rows without writes; the corrected 50-row upload persists through the original import controls"
+    },
+    {
+      "name": "Original browser editor saves ten catalog lines for the enrolled customer"
+    },
+    {
+      "name": "Same browser-saved quote passes scope/fixture consent and delivery; phone downloads original customer-safe HTML, PDF, CSV and JSON"
+    },
+    {
+      "name": "A separately signed-in fictional unauthorized user cannot see the private quote or customer download controls"
+    }
+  ],
+  "requests": [
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/products",
+      "status": 403
+    },
+    {
+      "method": "GET",
+      "path": "/api/lightspace-native/workspace",
+      "status": 403
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/products",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/lightspace-native/workspace",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/products",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/products",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/products",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/products",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/products/bulk",
+      "status": 400
+    },
+    {
+      "method": "POST",
+      "path": "/api/products/bulk",
+      "status": 201
+    },
+    {
+      "method": "GET",
+      "path": "/api/products",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/products",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/products",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/rules",
+      "status": 403
+    },
+    {
+      "method": "GET",
+      "path": "/api/integrations/connections",
+      "status": 403
+    },
+    {
+      "method": "GET",
+      "path": "/api/user/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/rules",
+      "status": 403
+    },
+    {
+      "method": "GET",
+      "path": "/api/quotes",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/products",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/quotes",
+      "status": 201
+    },
+    {
+      "method": "GET",
+      "path": "/api/quotes",
+      "status": 200
+    },
+    {
+      "method": "PUT",
+      "path": "/api/quotes/aa750bca-b51f-4500-95df-c5c54daf93fc/status",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/products",
+      "status": 403
+    },
+    {
+      "method": "GET",
+      "path": "/api/lightspace-native/workspace",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/lightspace-native/orders",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/lightspace-native/orders/6671c955-00b2-49bd-aa80-38927f5990f6",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/products",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/lightspace-native/orders/6671c955-00b2-49bd-aa80-38927f5990f6",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/lightspace-native/orders/6671c955-00b2-49bd-aa80-38927f5990f6/issue-quotes",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/lightspace-native/orders/6671c955-00b2-49bd-aa80-38927f5990f6/issue",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/lightspace-native/orders/6671c955-00b2-49bd-aa80-38927f5990f6",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/lightspace-native/orders/6671c955-00b2-49bd-aa80-38927f5990f6/issue-quotes",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/lightspace-native/orders/6671c955-00b2-49bd-aa80-38927f5990f6",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/lightspace-native/orders/6671c955-00b2-49bd-aa80-38927f5990f6/accept-scope",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/lightspace-native/orders/6671c955-00b2-49bd-aa80-38927f5990f6",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/lightspace-native/orders/6671c955-00b2-49bd-aa80-38927f5990f6/terms",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/lightspace-native/orders/6671c955-00b2-49bd-aa80-38927f5990f6",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/lightspace-native/orders/6671c955-00b2-49bd-aa80-38927f5990f6/accept-terms",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/lightspace-native/orders/6671c955-00b2-49bd-aa80-38927f5990f6",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/lightspace-native/orders/6671c955-00b2-49bd-aa80-38927f5990f6/reconcile",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/lightspace-native/orders/6671c955-00b2-49bd-aa80-38927f5990f6",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/lightspace-native/orders/6671c955-00b2-49bd-aa80-38927f5990f6",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/lightspace-native/orders/6671c955-00b2-49bd-aa80-38927f5990f6/reconcile",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/lightspace-native/orders/6671c955-00b2-49bd-aa80-38927f5990f6",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/lightspace-native/orders/6671c955-00b2-49bd-aa80-38927f5990f6",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/lightspace-native/orders/6671c955-00b2-49bd-aa80-38927f5990f6/deliver",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/lightspace-native/orders/6671c955-00b2-49bd-aa80-38927f5990f6",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/lightspace-native/orders/6671c955-00b2-49bd-aa80-38927f5990f6",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/lightspace-native/orders/6671c955-00b2-49bd-aa80-38927f5990f6/customer-copy",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/lightspace-native/orders/6671c955-00b2-49bd-aa80-38927f5990f6",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/lightspace-native/orders/6671c955-00b2-49bd-aa80-38927f5990f6/customer-copy/pdf",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/lightspace-native/orders/6671c955-00b2-49bd-aa80-38927f5990f6",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/lightspace-native/orders/6671c955-00b2-49bd-aa80-38927f5990f6/customer-copy/csv",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/lightspace-native/orders/6671c955-00b2-49bd-aa80-38927f5990f6",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/lightspace-native/orders/6671c955-00b2-49bd-aa80-38927f5990f6/customer-copy/json",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/lightspace-native/orders/6671c955-00b2-49bd-aa80-38927f5990f6",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/login",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/products",
+      "status": 403
+    },
+    {
+      "method": "GET",
+      "path": "/api/lightspace-native/orders/6671c955-00b2-49bd-aa80-38927f5990f6",
+      "status": 403
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "path": "/api/products",
+      "status": 403
+    },
+    {
+      "method": "GET",
+      "path": "/api/lightspace-native/orders/6671c955-00b2-49bd-aa80-38927f5990f6",
+      "status": 200
+    }
+  ],
+  "errors": [],
+  "blockedExternalRequests": [
+    "https://accounts.google.com",
+    "http://localhost:3001",
+    "https://accounts.google.com",
+    "http://localhost:3001",
+    "https://accounts.google.com",
+    "http://localhost:3001",
+    "https://accounts.google.com",
+    "http://localhost:3001",
+    "https://accounts.google.com",
+    "https://accounts.google.com",
+    "http://localhost:3001",
+    "https://accounts.google.com",
+    "http://localhost:3001",
+    "https://accounts.google.com",
+    "https://accounts.google.com",
+    "http://localhost:3001",
+    "https://accounts.google.com",
+    "http://localhost:3001",
+    "https://accounts.google.com"
+  ],
+  "operatorProvisioning": {
+    "kind": "copied_existing_fictional_invited_users",
+    "enrollmentId": "7ba7e546-ca12-4a5e-8e55-dfea30d1d0ff",
+    "providerId": "b00dcaf9-c059-4525-8869-8b06f6ca2cfc",
+    "buyerId": "d477476b-0115-4533-97ac-4a7aafd34bff",
+    "separateOrganizations": true,
+    "noRealIdentityVerification": true,
+    "noCredentialCreation": true
+  },
+  "operatorActivation": {
+    "enrollment": {
+      "id": "7ba7e546-ca12-4a5e-8e55-dfea30d1d0ff",
+      "active": true,
+      "environment": "fixture"
+    },
+    "participants": [
+      {
+        "id": "b00dcaf9-c059-4525-8869-8b06f6ca2cfc",
+        "org_id": "cdd8aa1a-241f-41ad-9dc7-8037f4b974ac",
+        "name": "Fictional provider",
+        "status": "active"
+      },
+      {
+        "id": "d477476b-0115-4533-97ac-4a7aafd34bff",
+        "org_id": "740f6355-b929-4daa-8ff4-74723ce4f9f0",
+        "name": "Fictional buyer",
+        "status": "active"
+      }
+    ]
+  },
+  "importResults": [
+    {
+      "count": 51,
+      "status": 400,
+      "message": "Import one to fifty products with a SKU, name and valid prices"
+    },
+    {
+      "count": 50,
+      "status": 201,
+      "message": "✅ Successfully imported 50 products!"
+    }
+  ],
+  "quoteId": "aa750bca-b51f-4500-95df-c5c54daf93fc",
+  "versionId": "b05a2882-d540-4d77-bd2e-412af5b4ebec",
+  "orderId": "6671c955-00b2-49bd-aa80-38927f5990f6",
+  "finishedAt": "2026-11-22T14:14:29.481Z",
+  "sourceFiles": {
+    "backend/src/services/privatePilot.ts": "a15f69a17aa397eafe609a51611d45a0d07f0a816b5669b7852e344552d62b78",
+    "backend/src/routes/user.ts": "529c046d4fbaa040d02b383a08e31196053c48a4f2cf4e7a245902e02ad5dc2f",
+    "src/pages/NewQuote.tsx": "56add84a5a149db0beee085bb4da3cac5b234f5eacb32e57cba72daea82453ad",
+    "src/context/AppContext.tsx": "e31ca99eb64cbb3c2bcb94f0fffbd7a1d191a9dcec90fb8aabfbe3bf18584581",
+    "src/pages/RulesEngine.tsx": "6664aaa00f4afe22e5c48bc043675166b6bce18e5c0a153f32b63c8290c9dbde",
+    "src/services/apiService.ts": "59cfb24b67a455322e71f01a66cdd063e4b581a712f4f2749d2143ec3f93d5fc",
+    "backend/tests/private-pilot-browser.cjs": "b8eb2f2aa43ea12335d629b16b6140c326456969235a99c6b6e57d737cda15da",
+    "backend/tests/private-pilot-server.cjs": "315a59a88234af23e575c9fd47ad8f4ff1ebcfca263c4a4237d1e169a41f4a00"
+  },
+  "frontendFiles": {
+    "dist/assets/Analytics-Drd2ZwlW.js": "a72be6c4e17380dbdc8e430f926f40a9f927772ef09c4f9792b050ff25c7ea81",
+    "dist/assets/Analytics-Drd2ZwlW.js.map": "f5a668541ba248fec0b317129095796b9cbf350ebc2d5df953d7b55c6dcf7c5f",
+    "dist/assets/Blocked--AZhJ0Oh.js": "99a20e2d98015ed5107c2ff897eaa911bb966b97e0758bd922d4e8c2b46b4485",
+    "dist/assets/Blocked--AZhJ0Oh.js.map": "2461b5694b6dac7f3a326cdd6aa284a0c5d2f9a8c4785562753e0650213fc14a",
+    "dist/assets/Channels-s01hSASM.js": "f4e5b6c571faf8c3a35891006169c3922d3c40519b508096ec991af7e139e8fd",
+    "dist/assets/Channels-s01hSASM.js.map": "a74b468087c84d4322283b44d03fee7359ed05bdc1a34abc7a8f4ae859b414d1",
+    "dist/assets/Configuration-4be9Vs4w.js": "d98c183637372ef074af6f50231d17daec7bfe8617e9e79ba51ef5c7a28a17fe",
+    "dist/assets/Configuration-4be9Vs4w.js.map": "7261ad69965bcb42a7e859d07c345ae95154f350b0b149205acb57547ae39a3b",
+    "dist/assets/CustomerJourney-Cw0nFesH.js": "edef11485bb20d6c20164e6a5e9ed070c20979ead7f559172179b20c749cc2aa",
+    "dist/assets/CustomerJourney-Cw0nFesH.js.map": "7add79a3940d3ac441e229f53876fd5b7a7ad08d99c6350852e6f8dc110c6ce8",
+    "dist/assets/Dashboard-EYK95rW9.js": "75132479d32b611edb6edff02f364b15332c455d359de91b7a2894f65661cbc2",
+    "dist/assets/Dashboard-EYK95rW9.js.map": "e81688745d8edc5860b35cd664ab4a4d89e6562c79120f825f15ac438f6fce90",
+    "dist/assets/EmailAssistant-CntufJSy.js": "042963d3e0887e7b67fee772ed3ec40ff36818d4a508fb87895dc70ca5fa15a3",
+    "dist/assets/EmailAssistant-CntufJSy.js.map": "028e041bf6e131db25e303af24a3c301b72b05d64f58c2821806e913322924a6",
+    "dist/assets/EmailChannelConfig-BanmwVW6.js": "1a0178f8a13bfc16a7df4a4924c75098bcb4ec6a720509a231e62d63bfc058a5",
+    "dist/assets/EmailChannelConfig-BanmwVW6.js.map": "1e67512549049e1f129b89be574967d46425a514df77733fbb063c8ebf587245",
+    "dist/assets/EmailInboxConfig-MqIGOgI5.js": "3445ed5dfe49105aa1e64878201875dcdcab839eef82da52f9a63eab64d4d0be",
+    "dist/assets/EmailInboxConfig-MqIGOgI5.js.map": "9e12421be9c3c784f5917b94e03422982c607b6bb67ad1791a7b54f209bf8f3b",
+    "dist/assets/MyProfile-CbbkS5Ix.js": "a77e2bfaf6fef40962d54b5c16c47917dddce1dd253391912fc9982ca51c7389",
+    "dist/assets/MyProfile-CbbkS5Ix.js.map": "bcbc9cdfe9ab0948425a5146279ca83a8e0fc7f530594d11315f3d4e0dcb067a",
+    "dist/assets/NativeFirstOrder-Bswwo8F1.js": "5c70b7acef1cb5065cbc23c42d1b5a8a421ae10b5667a193af8d10ef854a3317",
+    "dist/assets/NativeFirstOrder-Bswwo8F1.js.map": "b571e73db1c060d40ef77aec48a354ef4c1a21164cd94e820ba2679e23d679c8",
+    "dist/assets/NativeOrder-lNwQFFYK.js": "ca2103c49000f872f02eb664809c75fc508eb6f449722e00048f6d6685e772dc",
+    "dist/assets/NativeOrder-lNwQFFYK.js.map": "120a422b1775df24ba4871499d16bfd42bc47d2a188a560cc891d145b39616cf",
+    "dist/assets/NativeOrderShared-BSnVHVka.js": "10c1ec78e2e806c32e612730e793de2d0de60eb6b23e7ca0231cc0537e09ac28",
+    "dist/assets/NativeOrderShared-BSnVHVka.js.map": "591ed3e33e5dca78c18b1acd8a9f4ef0071752c95600cf03cc42ffc6a8d44a8a",
+    "dist/assets/NativeQuoteSummary-CbG8wwDl.js": "e345ec08098712f1dd1560e92756c4e6cc435f682dd05017d7a7fdbb3b2f5231",
+    "dist/assets/NativeQuoteSummary-CbG8wwDl.js.map": "c87190350d9c80dff7e12d49e90f2073ade237025e76bf89b6e12a6180cb8298",
+    "dist/assets/NativeWorkspace-7bQ4_SDW.js": "05487f0ca2891d4270db8be590180241d6062802cebfc78d34e2e36fe3757bf7",
+    "dist/assets/NativeWorkspace-7bQ4_SDW.js.map": "a5d6ea9b4b39b0aa82e8fc3248472cdc3d7316661d0d872cd41f794f1fa92113",
+    "dist/assets/NewQuote-Dc15N6Xn.js": "0a4c479c758956003be11b1f1105ad9907f061654a486d21be487720740682b8",
+    "dist/assets/NewQuote-Dc15N6Xn.js.map": "beca230bf1b56033152f1007181877c1290f548c413aa28841be68232b7fc834",
+    "dist/assets/RulesEngine-CMRRarxG.js": "52a73922befd2c08dd2513b7cf9c139fc007d1e7f1581be9afd0cd7e6321a74f",
+    "dist/assets/RulesEngine-CMRRarxG.js.map": "cd5b72e4bae1ead4cc0e9793201b7c96e48efc118963d6edaed9afa0860ec24f",
+    "dist/assets/SMSChannelConfig-BtEBYlav.js": "3cd1cbd2d691f090a392abee0f7bba6c14311016c5ab7ffdb9986920fbb10770",
+    "dist/assets/SMSChannelConfig-BtEBYlav.js.map": "da0e4c210bc8f86d126301d1cd0a8f08bd3520ce6dc03f299df3c547bd082c10",
+    "dist/assets/SalesforceCallback-BzEVWbMB.js": "0100216dd21da90368bc7deb6f62270b2f268b1f026627080d651fd81f74b1bf",
+    "dist/assets/SalesforceCallback-BzEVWbMB.js.map": "c740498d69ae49835e5f7f2e0be30493c234ee8320d65a007d5114040aa029b9",
+    "dist/assets/Settings-BMeRIAQe.js": "8b7d3fbae6859ed2dd1ec642a79f435544ea5fc1baa7af7d5d3f57b21bd62764",
+    "dist/assets/Settings-BMeRIAQe.js.map": "a1b3bb41628c4de4805e24774f7325b06406e3a5174d17d308136c2319144ac1",
+    "dist/assets/SlackChannelConfig-uJjtJ5hZ.js": "728602d8bd4e811fe3db2aa65d715094d487f5b9ae8c6bce813760b06de24156",
+    "dist/assets/SlackChannelConfig-uJjtJ5hZ.js.map": "9e36fdc2b32de40093fc142497321967d80696e901cb8cbbc2af53dbd829e0a8",
+    "dist/assets/TeamsChannelConfig-CgSBbncA.js": "3daa3c09ee95635658ab2c968e41d0a8bbcd7fe6b09a44775fa6bcf219483cd3",
+    "dist/assets/TeamsChannelConfig-CgSBbncA.js.map": "f21aa3081e7041e98b50eaaf6368886eb3e6de975a0055455e4e7b38f6a99296",
+    "dist/assets/VoiceChannelConfig-puORzp5F.js": "5f24ab5e87d75e42fbd30ed962c335209b02d1d680e66cffd2408d6ca8582270",
+    "dist/assets/VoiceChannelConfig-puORzp5F.js.map": "46e0b385abe3891e1037b7a8723d987965506682f38e556221d27070ded7ca3a",
+    "dist/assets/VoiceInput-CaivyEv-.js": "1ff43b1524d8b2f28005e59d31dc1ba84da6cf1d4446c04ab459d66d9f892074",
+    "dist/assets/VoiceInput-CaivyEv-.js.map": "552596373f4b822a5d752d59a99643b00336f88b6d8f3cc6f82eb203806ded16",
+    "dist/assets/WhatsAppChannelConfig-B4ZQ_oXD.js": "c1583b3ddf9d8e705c959b5e1664f9f11513ab597a3f423f2a965cd643089504",
+    "dist/assets/WhatsAppChannelConfig-B4ZQ_oXD.js.map": "aa123e2f2506729361f8f0e9482894be10bd6b0390d1d77d8487ef74a663021f",
+    "dist/assets/aiService-BdGtVevS.js": "1219e9aa9009ca5036385e3f34cb36af3eb8c3cba82a50d3035e30400b6baf49",
+    "dist/assets/aiService-BdGtVevS.js.map": "7478bdfc0ad8f14620b2fd199921c123c637f96023316c39cedf0cf403412ed4",
+    "dist/assets/channelService-kEQNyOOa.js": "346e06076ae55e8e647474dc77cfffa1edc6429f10c7ddba57063da992acabc3",
+    "dist/assets/channelService-kEQNyOOa.js.map": "ce38713494b2ed66733e23e92a3b7d4223136602b54d343c45d1ae898fdcf33b",
+    "dist/assets/customerTiersApiService-B9xEWpIa.js": "4b624691ffa7812bd481f1813beab5e9776dda7addc8d171b5f83aaad115768c",
+    "dist/assets/customerTiersApiService-B9xEWpIa.js.map": "3e6eca230ba4ff927209b4cf17d5e01aad8d687d45d7f75594760e16e320e591",
+    "dist/assets/gmailService-BiZJbHih.js": "384b4e6e6f2ed77bc5efd87c1bb9460cffa7146790b8ed331220f921f364dc93",
+    "dist/assets/gmailService-BiZJbHih.js.map": "43acb3b3c348baca16ed1ddebf75ee65b62bdf1ae1e1bd5e28db39baff6976e2",
+    "dist/assets/i18n-vendor-C4mYw1lP.js": "40ff9da11d0152b4ede2bd454591b17d7f3b9c34f40c0d7767511486fba90af8",
+    "dist/assets/i18n-vendor-C4mYw1lP.js.map": "20cb3133f01d5aa003fd731c9410128b29f6c023117ab1b2b7a537ad370181b2",
+    "dist/assets/index-Box8KeO0.js": "36024ca914582e76c3b80898d16b7ff3a8d9466d1c6f3e3db7cd8602851b9d0a",
+    "dist/assets/index-Box8KeO0.js.map": "158cfb3149ee6c6d40b7b478576fd1e7cdd129ad180e5a08849681a64ce213af",
+    "dist/assets/index-DfA2cQrK.css": "a95368907b880d4d256221e3a0648211ffe3edbea138df0628c2e97cb96a5a37",
+    "dist/assets/integrationsService-BLQE7hUu.js": "cc839129b6164c28fd306bd7cab5f7a94101212f70ce12135edc7b5bc004ef3a",
+    "dist/assets/integrationsService-BLQE7hUu.js.map": "8d38a4793ea7c8ac2fcef858d56ce4d302f101f9676a070f49614027bba29de0",
+    "dist/assets/oauth-vendor-DcSUpFyV.js": "a756354d1e15450c75c1cb4715b4633948e88913cc0b4c2d2897923417e8f495",
+    "dist/assets/oauth-vendor-DcSUpFyV.js.map": "f5d5fd6dc5694f1aa2d9d92099f6eb9aae93baf558792088cc381e37e2364e31",
+    "dist/assets/react-vendor-Bntx_sUo.js": "7b03045b8a97717e4e71e75dd6d057c0fb649e39c9882139f5c006e19d5a5a3a",
+    "dist/assets/react-vendor-Bntx_sUo.js.map": "b2c17c5b630f4abb3e61c888b855df4ca8975fb035d01869eeef42bc3130de05",
+    "dist/assets/sweetalert2.esm.all-D7i_chEG.js": "0cbc3968f5ac0d254c1103dfe015bcfa2c10d1f33e15b11c04ef1bcf6e979d8c",
+    "dist/assets/sweetalert2.esm.all-D7i_chEG.js.map": "cd973d916d3f0cc62492aca111444548272010c2dd30c0dc67e6c63fb7597a5a",
+    "dist/assets/ui-vendor-BldY6JnD.js": "be9e5e0c95e817262a39cd015ccf787598922af4c12856fafdfcd3325f8cc154",
+    "dist/assets/ui-vendor-BldY6JnD.js.map": "5e223b9b797d3dd73c66a6cb03ccc7e549262b22f3c21812b9597a62fca1d7b3"
+  }
+}

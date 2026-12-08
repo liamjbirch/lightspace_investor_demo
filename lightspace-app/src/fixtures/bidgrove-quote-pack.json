@@ -1,0 +1,140 @@
+{
+  "fictional": true,
+  "notice": "Fictional worked example. No order, payment or provider commitment.",
+  "offer": {
+    "id": "bidgrove-quote-pack",
+    "version": "1",
+    "vendor": "Bidgrove",
+    "title": "Bidgrove Quote Pack",
+    "status": "preview",
+    "paymentRail": "lightspace_native",
+    "purchasable": false,
+    "serviceFee": null,
+    "settlementAvailable": false,
+    "description": "Turn your price list and project quantities into a checked, traceable quote pack.",
+    "deliverables": [
+      "Itemized quote",
+      "Customer-safe CSV",
+      "Printable quote and scope",
+      "Source-row trace and exceptions"
+    ],
+    "exclusions": [
+      "Site inspection",
+      "Sourcing or verifying market prices",
+      "Tax calculation",
+      "Contractor execution",
+      "Token conversion"
+    ],
+    "fulfillment": "Bidgrove software calculates from the supplied rates. Final exports require every line to pass validation.",
+    "limits": {
+      "catalogBytes": 5000000,
+      "catalogRows": 10000,
+      "requestLines": 100,
+      "quantityMin": 1,
+      "quantityMax": 10000
+    },
+    "intake": {
+      "title": "Project title, 1 to 160 characters",
+      "brief": "Scope supplied by the buyer, 1 to 4000 characters",
+      "catalogName": "Source filename, 1 to 120 characters",
+      "csv": "CSV: sku, description, price, unit, currency; optional cost and expires",
+      "request": "One whole quantity, unit and exact SKU per line. Example: 4 HR BRUSH-HR"
+    },
+    "units": [
+      "EA",
+      "BOX",
+      "PACK",
+      "SET",
+      "HR",
+      "DAY"
+    ],
+    "sourceCurrencies": [
+      "USD",
+      "CAD",
+      "EUR",
+      "GBP"
+    ],
+    "paymentNotice": "The quote total describes the requested work. The Bidgrove service fee in LightSpace tokens is not set. Orders are not open."
+  },
+  "input": {
+    "title": "Fictional orchard access project",
+    "brief": "Example only. Clear the marked access path for an orchard and supply two replacement gate sets. Quantities and rates are fictional. No site inspection or field work is included.",
+    "catalogName": "fictional-orchard-rates.csv",
+    "csv": "sku,description,price,unit,currency,expires\nBRUSH-HR,Access path brush clearing,85.00,HR,USD,2099-12-31\nGATE-SET,Replacement gate set,240.00,SET,USD,2099-12-31",
+    "request": "4 HR BRUSH-HR\n2 SET GATE-SET"
+  },
+  "prepared": {
+    "schemaVersion": "1",
+    "offerId": "bidgrove-quote-pack",
+    "offerVersion": "1",
+    "status": "ready",
+    "preparedAsOf": "2026-11-13",
+    "project": {
+      "title": "Fictional orchard access project",
+      "brief": "Example only. Clear the marked access path for an orchard and supply two replacement gate sets. Quantities and rates are fictional. No site inspection or field work is included."
+    },
+    "source": {
+      "name": "fictional-orchard-rates.csv",
+      "traceSha256": "cf9d2c5c1f652be6a48b523d08a653c6ccab953ad3c44cb5c07d4d265fa1e0c9"
+    },
+    "currency": "USD",
+    "quotedWorkSubtotalCents": 82000,
+    "knownSubtotalCents": 82000,
+    "lines": [
+      {
+        "line": 1,
+        "requested": "BRUSH-HR",
+        "quantity": 4,
+        "unit": "HR",
+        "sku": "BRUSH-HR",
+        "description": "Access path brush clearing",
+        "sourceRow": 2,
+        "unitPriceCents": 8500,
+        "totalCents": 34000,
+        "expires": "2099-12-31",
+        "issue": null
+      },
+      {
+        "line": 2,
+        "requested": "GATE-SET",
+        "quantity": 2,
+        "unit": "SET",
+        "sku": "GATE-SET",
+        "description": "Replacement gate set",
+        "sourceRow": 3,
+        "unitPriceCents": 24000,
+        "totalCents": 48000,
+        "expires": "2099-12-31",
+        "issue": null
+      }
+    ],
+    "issues": [],
+    "scopeNotice": "Calculated only from buyer-supplied rates and quantities. Confirm scope and measurements. Tax, shipping and other charges are excluded unless explicitly included as requested catalog items.",
+    "serviceFee": null,
+    "payment": {
+      "rail": "lightspace_native",
+      "status": "not_connected",
+      "settlementAvailable": false
+    },
+    "artifacts": [
+      {
+        "name": "quote.csv",
+        "mediaType": "text/csv",
+        "content": "\"SKU\",\"Description\",\"Quantity\",\"Unit\",\"Unit price\",\"Line total\",\"Currency\",\"Source row\",\"Price expires\"\r\n\"BRUSH-HR\",\"Access path brush clearing\",\"4\",\"HR\",\"85.00\",\"340.00\",\"USD\",\"2\",\"2099-12-31\"\r\n\"GATE-SET\",\"Replacement gate set\",\"2\",\"SET\",\"240.00\",\"480.00\",\"USD\",\"3\",\"2099-12-31\"\r\n",
+        "sha256": "b5808bac72b71c4d1ea3292c92aef1e602aa1fb7cf0a33cb5fcf35a15139472d"
+      },
+      {
+        "name": "quote-and-scope.html",
+        "mediaType": "text/html",
+        "content": "<!doctype html><html lang=\"en\"><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><style>body{margin:0;background:#f4f3ed;color:#183f35;font:16px/1.55 system-ui,sans-serif}main{max-width:960px;margin:40px auto;padding:40px;background:#fff;border:1px solid #d7ded8;border-radius:16px}h1{font-size:36px;line-height:1.15;letter-spacing:-1px}h2{font-size:18px;margin-top:32px}p{overflow-wrap:anywhere}table{display:block;max-width:100%;overflow:auto;border-collapse:collapse;margin:28px 0;font-size:14px}caption{text-align:left;font-weight:700;margin-bottom:12px}th,td{text-align:left;padding:12px;border-bottom:1px solid #d7ded8;vertical-align:top}th{background:#eef3ed;white-space:nowrap}@media(max-width:640px){main{margin:12px;padding:20px}h1{font-size:28px}}@media print{body{background:white;color:#111}main{margin:0;padding:0;border:0}table{display:table;width:100%;font-size:11px}th,td{padding:7px}tr{break-inside:avoid}}</style><title>Fictional orchard access project | Bidgrove quote pack</title><body><main><p>Bidgrove Quote Pack | Prepared 2026-11-13</p><h1>Fictional orchard access project</h1><h2>Buyer-supplied scope</h2><p>Example only. Clear the marked access path for an orchard and supply two replacement gate sets. Quantities and rates are fictional. No site inspection or field work is included.</p><table><caption>Requested work, USD</caption><thead><tr><th>SKU</th><th>Description</th><th>Quantity</th><th>Unit</th><th>Unit price</th><th>Line total</th><th>Source row</th></tr></thead><tbody><tr><td>BRUSH-HR</td><td>Access path brush clearing</td><td>4</td><td>HR</td><td>85.00</td><td>340.00</td><td>2</td></tr><tr><td>GATE-SET</td><td>Replacement gate set</td><td>2</td><td>SET</td><td>240.00</td><td>480.00</td><td>3</td></tr></tbody></table><p><strong>Quoted work subtotal: USD 820.00</strong></p><p>Calculated only from buyer-supplied rates and quantities. Confirm scope and measurements. Tax, shipping and other charges are excluded unless explicitly included as requested catalog items.</p><p>Source: fictional-orchard-rates.csv</p><p>Public source trace SHA-256: cf9d2c5c1f652be6a48b523d08a653c6ccab953ad3c44cb5c07d4d265fa1e0c9</p><p>The quote total describes the requested work. The Bidgrove service fee in LightSpace tokens is not set. Orders are not open.</p></main></body></html>",
+        "sha256": "d3366c69529526ef5bf393613c85c18ea8e47dc8a441717f0ae576a7d4ab34f6"
+      },
+      {
+        "name": "source-trace.json",
+        "mediaType": "application/json",
+        "content": "{\n  \"schemaVersion\": \"1\",\n  \"sourceName\": \"fictional-orchard-rates.csv\",\n  \"preparedAsOf\": \"2026-11-13\",\n  \"lines\": [\n    {\n      \"line\": 1,\n      \"requested\": \"BRUSH-HR\",\n      \"quantity\": 4,\n      \"unit\": \"HR\",\n      \"sku\": \"BRUSH-HR\",\n      \"description\": \"Access path brush clearing\",\n      \"sourceRow\": 2,\n      \"unitPriceCents\": 8500,\n      \"totalCents\": 34000,\n      \"expires\": \"2099-12-31\",\n      \"issue\": null\n    },\n    {\n      \"line\": 2,\n      \"requested\": \"GATE-SET\",\n      \"quantity\": 2,\n      \"unit\": \"SET\",\n      \"sku\": \"GATE-SET\",\n      \"description\": \"Replacement gate set\",\n      \"sourceRow\": 3,\n      \"unitPriceCents\": 24000,\n      \"totalCents\": 48000,\n      \"expires\": \"2099-12-31\",\n      \"issue\": null\n    }\n  ],\n  \"issues\": [],\n  \"traceSha256\": \"cf9d2c5c1f652be6a48b523d08a653c6ccab953ad3c44cb5c07d4d265fa1e0c9\"\n}",
+        "sha256": "2f67e5aeb9db848ec74bbdeebbbd5f259da2ccb4816f4e4291a609123695ef4f"
+      }
+    ]
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": "canopy-lightspace-offer-v1",
+  "id": "canopy-product-listing-clarity",
+  "name": "Product Listing Clarity Pack",
+  "provider": "Canopy Rankings",
+  "legalProvider": "Meridian Bridge Advisory LLC",
+  "category": "Strategy",
+  "proposedSubcategory": "Business growth / product listings",
+  "headline": "Make your product easier to understand and buy.",
+  "description": "Review one Shopify product page or Amazon listing. Get evidence-backed findings, a correction draft built from the facts you confirm, an editing checklist and one follow-up static HTML scan. Start with a free audit; an eligible issue is required to purchase a pack.",
+  "audience": ["Farm shops selling physical products", "Makers", "Material suppliers", "Other LightSpace vendors with Shopify or Amazon products"],
+  "deliverables": ["Captured-source findings and next steps", "Merchant-confirmed correction draft", "Platform-specific editing checklist", "One static HTML verification scan"],
+  "requiredInputs": ["One public product URL or authorized Amazon listing capture", "Correct product, variant and marketplace", "Confirmed product facts or content", "Authority to edit the listing"],
+  "exclusions": ["Booking and real-estate pages", "Land assessments or certification verification", "Human copywriting or consulting", "Store access or automatic publishing", "Visual image compliance checks", "Sales, ranking or Amazon approval guarantees"],
+  "fulfillment": "Self-service download after verified payment in standalone Canopy; marketplace fulfillment is not connected.",
+  "status": "prepared-marketplace-offer",
+  "mode": "listing-preview",
+  "price": null,
+  "referencePrice": { "currency": "USD", "amount": 49, "unit": "one eligible page", "basis": "Existing standalone Canopy offer; not a LightSpace token quote" },
+  "payment": { "rail": "lightspace_native", "asset": null, "network": null, "tokenAmount": null, "settlementAvailable": false, "ordersOpen": false },
+  "terms": "Marketplace token quote, fees, refund responsibility, acceptance and settlement must be agreed before live orders. No token conversion or marketplace contract is supplied by this listing.",
+  "action": { "label": "View sample pack", "url": "https://canopy-rankings.fly.dev/sample/amazon/listing", "kind": "external-fictional-sample" },
+  "sampleArtifact": "sample-amazon-pack.txt",
+  "secondaryActions": [
+    { "label": "Try Canopy's standalone Shopify audit", "url": "https://canopy-rankings.fly.dev/page-audit", "kind": "external-free-audit" },
+    { "label": "Try Canopy's standalone Amazon review", "url": "https://canopy-rankings.fly.dev/amazon", "kind": "external-free-audit" }
+  ],
+  "contact": "contact@mbridgeadvisory.com",
+  "updatedAt": "2026-11-13",
+  "sourceRevision": "59bf79f23cf0a799d24ec6879a995356f5134184"
+}

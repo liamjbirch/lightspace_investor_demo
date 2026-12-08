@@ -1,0 +1,1489 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: only light;
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text', system-ui, sans-serif;
+
+    /* Apple 2025 Color System - Sophisticated Blues & Grays */
+    /* Apple 2025 Color System - Sophisticated Blues & Grays */
+    --color-primary: 79 146 255;
+    /* #4F92FF */
+    --color-primary-light: 100 160 255;
+    /* Lighter shade */
+    --color-primary-dark: 60 130 240;
+    /* Darker shade */
+
+    --color-secondary: 0 0 0;
+    /* Black */
+
+    /* Apple Gray Scale */
+    --color-gray-50: 249 250 251;
+    --color-gray-100: 243 244 246;
+    --color-gray-200: 229 231 235;
+    --color-gray-300: 209 213 219;
+    --color-gray-400: 156 163 175;
+    --color-gray-500: 107 114 128;
+    --color-gray-600: 75 85 99;
+    --color-gray-700: 55 65 81;
+    --color-gray-800: 31 41 55;
+    --color-gray-900: 17 24 39;
+
+    /* Apple Accent Colors 2025 */
+    --color-green: 52 199 89;
+    /* Success / Approval */
+    --color-orange: 255 149 0;
+    /* Warning / Attention */
+    --color-red: 255 59 48;
+    /* Error / Destructive */
+    --color-purple: 175 82 222;
+    /* Premium / New */
+    --color-pink: 255 45 85;
+    /* Love / Important */
+    --color-yellow: 255 204 0;
+    /* Highlight */
+
+    /* Glass morphism */
+    --color-glass-bg: 255 255 255;
+    --color-glass-border: 255 255 255;
+    --blur-amount: 40px;
+
+    /* Apple-inspired depth system (refined shadows) */
+    --depth-subtle: 0 1px 2px rgba(0, 0, 0, 0.04);
+    --depth-medium: 0 2px 8px rgba(0, 0, 0, 0.06), 0 1px 4px rgba(0, 0, 0, 0.04);
+    --depth-elevated: 0 4px 16px rgba(0, 0, 0, 0.08), 0 2px 8px rgba(0, 0, 0, 0.06);
+    --depth-floating: 0 8px 32px rgba(0, 0, 0, 0.12), 0 4px 16px rgba(0, 0, 0, 0.08);
+  }
+
+  body {
+    @apply antialiased;
+    color: rgb(var(--color-gray-900));
+    background: linear-gradient(180deg, #fafafa 0%, #f5f5f7 100%);
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+
+  /* Smooth scrolling with momentum */
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    cursor: none;
+    /* Hide default cursor */
+  }
+
+  /* Ensure cursor is hidden on all interactive elements too */
+  a,
+  button,
+  input,
+  select,
+  textarea,
+  .interactive {
+    cursor: none;
+  }
+
+
+  /* Enhanced text rendering */
+  * {
+    text-rendering: optimizeLegibility;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Global link styles - beautiful and accessible */
+  a:not(.no-link-style):not([class*="bg-"]):not([class*="btn-"]) {
+    @apply text-blue-600 hover:text-blue-700 transition-colors duration-200;
+    text-decoration: none;
+    position: relative;
+  }
+
+  a:not(.no-link-style):not([class*="bg-"]):not([class*="btn-"]):hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1.5px;
+  }
+
+  /* External links indicator - only for content links */
+  p a[href^="http"]:not([href*="docuscout.com"])::after,
+  p a[target="_blank"]::after,
+  .prose a[href^="http"]:not([href*="docuscout.com"])::after,
+  .prose a[target="_blank"]::after {
+    content: "↗";
+    font-size: 0.75em;
+    margin-left: 0.2em;
+    opacity: 0.6;
+  }
+
+  /* Email links */
+  a[href^="mailto:"]:not(.no-link-style) {
+    @apply text-purple-600 hover:text-purple-700;
+  }
+
+  /* Phone links */
+  a[href^="tel:"]:not(.no-link-style) {
+    @apply text-green-600 hover:text-green-700;
+  }
+
+  /* Focus states for accessibility */
+  a:focus-visible {
+    outline: 2px solid rgb(var(--color-primary));
+    outline-offset: 3px;
+    border-radius: 3px;
+  }
+
+  /* Prevent broken layouts from long URLs */
+  p,
+  div,
+  span {
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+  }
+
+  /* Prevent layout shifts and flickering - apply only to animated elements */
+  .gpu-accelerated {
+    transform: translateZ(0);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    will-change: transform;
+  }
+
+  /* Smooth transforms for interactive elements */
+  button,
+  a,
+  .interactive {
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+
+  /* Mobile optimizations - 2030 standards */
+  @supports (-webkit-touch-callout: none) {
+
+    /* iOS-specific smooth scrolling */
+    html {
+      -webkit-overflow-scrolling: touch;
+    }
+
+    /* Fix iOS zoom on input focus */
+    input,
+    select,
+    textarea {
+      font-size: 16px !important;
+    }
+  }
+
+  /* Reduce motion for accessibility */
+  @media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  /* Mobile viewport height fix */
+  html {
+    height: -webkit-fill-available;
+  }
+
+  body {
+    min-height: 100vh;
+    min-height: -webkit-fill-available;
+  }
+
+  /* Force light visual style even when OS/browser prefers dark mode */
+  @media (prefers-color-scheme: dark) {
+    html,
+    body,
+    #root {
+      color-scheme: only light !important;
+      background: linear-gradient(180deg, #fafafa 0%, #f5f5f7 100%) !important;
+      color: rgb(var(--color-gray-900)) !important;
+    }
+
+    input,
+    textarea,
+    select {
+      background-color: #ffffff !important;
+      color: rgb(var(--color-gray-900)) !important;
+      -webkit-text-fill-color: rgb(var(--color-gray-900)) !important;
+      border-color: rgb(var(--color-gray-200)) !important;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: rgb(var(--color-gray-400)) !important;
+      opacity: 1 !important;
+    }
+
+    button {
+      color: inherit;
+    }
+  }
+}
+
+@layer components {
+
+  /* Primary button - Apple 2025 Blue */
+  .btn-primary {
+    @apply relative overflow-hidden px-6 py-3 rounded-[14px] font-semibold text-[15px];
+    background: rgb(var(--color-primary));
+    color: white;
+    box-shadow: 0 2px 8px rgba(var(--color-primary), 0.2),
+      0 1px 3px rgba(var(--color-primary), 0.12),
+      inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    will-change: transform, box-shadow;
+  }
+
+  .btn-primary::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0) 100%);
+    opacity: 0;
+    transition: opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .btn-primary:hover::before {
+    opacity: 1;
+  }
+
+  .btn-primary:hover {
+    background: rgb(var(--color-primary-light));
+    transform: translateY(-1px);
+    box-shadow: 0 4px 16px rgba(var(--color-primary), 0.28),
+      0 2px 8px rgba(var(--color-primary), 0.16),
+      inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  }
+
+  .btn-primary:active {
+    background: rgb(var(--color-primary-dark));
+    transform: translateY(0) scale(0.98);
+    transition-duration: 0.1s;
+  }
+
+  /* Secondary button - Apple refined gray */
+  .btn-secondary {
+    @apply relative px-6 py-3 rounded-[14px] font-semibold text-[15px];
+    background: rgb(var(--color-gray-100));
+    color: rgb(var(--color-gray-900));
+    border: 1px solid rgb(var(--color-gray-200));
+    box-shadow: var(--depth-subtle),
+      inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    will-change: transform, box-shadow;
+  }
+
+  .btn-secondary:hover {
+    background: rgb(var(--color-gray-200));
+    border-color: rgb(var(--color-gray-300));
+    transform: translateY(-1px);
+    box-shadow: var(--depth-medium),
+      inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  }
+
+  .btn-secondary:active {
+    background: rgb(var(--color-gray-300));
+    transform: translateY(0) scale(0.98);
+    transition-duration: 0.1s;
+  }
+
+  /* Card - Apple 2025 minimal design */
+  .card {
+    @apply rounded-[20px] p-6 bg-white;
+    border: 1px solid rgb(var(--color-gray-200));
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: var(--depth-subtle);
+  }
+
+  .card:hover {
+    border-color: rgb(var(--color-gray-300));
+    box-shadow: var(--depth-medium);
+    transform: translateY(-1px);
+  }
+
+  /* Premium input fields - Apple 2025 */
+  .input {
+    @apply w-full px-5 py-3.5 rounded-[14px] font-medium transition-all duration-200;
+    background: rgb(var(--color-gray-50));
+    border: 1.5px solid rgb(var(--color-gray-200));
+    color: rgb(var(--color-gray-900));
+    box-shadow: var(--depth-subtle),
+      inset 0 1px 1px rgba(255, 255, 255, 0.8);
+  }
+
+  .input:focus {
+    outline: none;
+    border-color: rgb(var(--color-primary));
+    background: white;
+    box-shadow: 0 2px 8px rgba(var(--color-primary), 0.12),
+      0 0 0 3px rgba(var(--color-primary), 0.08),
+      inset 0 1px 1px rgba(255, 255, 255, 0.95);
+  }
+
+  .input::placeholder {
+    color: rgb(var(--color-gray-400));
+  }
+
+  /* Glass header */
+  .glass-header {
+    @apply sticky top-0 z-50 transition-all duration-300;
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(var(--blur-amount)) saturate(180%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.5) inset,
+      0 1px 3px rgba(0, 0, 0, 0.02);
+  }
+
+  /* Gradient mesh - kept for backwards compatibility but no visual effect */
+  .gradient-mesh {
+    display: none;
+  }
+
+  /* Stat card glow effect */
+  .stat-card {
+    @apply card relative overflow-hidden;
+  }
+
+  .stat-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg,
+        transparent,
+        rgba(255, 255, 255, 0.3),
+        transparent);
+    transition: left 0.5s;
+  }
+
+  .stat-card:hover::before {
+    left: 100%;
+  }
+
+  /* Nav item active state - fluid and purposeful */
+  .nav-item-active {
+    @apply relative;
+    background: rgba(var(--color-primary), 0.1);
+    color: rgb(var(--color-primary));
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .nav-item-active::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60%;
+    height: 3px;
+    background: linear-gradient(90deg,
+        transparent 0%,
+        rgb(var(--color-primary)) 20%,
+        rgb(var(--color-primary)) 80%,
+        transparent 100%);
+    border-radius: 3px;
+    box-shadow: 0 0 12px rgba(var(--color-primary), 0.4);
+    animation: indicatorSlide 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  @keyframes indicatorSlide {
+    from {
+      width: 0%;
+      opacity: 0;
+    }
+
+    to {
+      width: 60%;
+      opacity: 1;
+    }
+  }
+
+  /* Modal backdrop */
+  .modal-backdrop {
+    @apply fixed inset-0 z-50 flex items-center justify-center p-4;
+    background: rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(8px);
+    animation: fadeIn 0.2s ease-out;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+
+    to {
+      opacity: 1;
+    }
+  }
+
+  /* Modal content */
+  .modal-content {
+    @apply rounded-3xl overflow-hidden max-w-md w-full;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(var(--blur-amount)) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2),
+      0 1px 1px rgba(255, 255, 255, 0.9) inset;
+    animation: slideUp 0.3s ease-out;
+  }
+
+  @keyframes slideUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Badge styles - refined and purposeful */
+  .badge {
+    @apply inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-semibold;
+    backdrop-filter: blur(10px) saturate(150%);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06),
+      inset 0 1px 1px rgba(255, 255, 255, 0.5);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    will-change: transform;
+  }
+
+  .badge:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1),
+      inset 0 1px 1px rgba(255, 255, 255, 0.7);
+  }
+
+  .badge-success {
+    background: rgba(var(--color-green), 0.12);
+    color: rgb(30, 160, 70);
+    border: 1px solid rgba(var(--color-green), 0.25);
+  }
+
+  .badge-warning {
+    background: rgba(var(--color-orange), 0.12);
+    color: rgb(200, 115, 0);
+    border: 1px solid rgba(var(--color-orange), 0.25);
+  }
+
+  .badge-error {
+    background: rgba(var(--color-red), 0.12);
+    color: rgb(200, 35, 35);
+    border: 1px solid rgba(var(--color-red), 0.25);
+  }
+
+  .badge-info {
+    background: rgba(var(--color-primary), 0.12);
+    color: rgb(var(--color-primary-dark));
+    border: 1px solid rgba(var(--color-primary), 0.25);
+  }
+
+  /* Table styles - breathtaking clarity */
+  .glass-table {
+    @apply w-full;
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: 1.5rem;
+    overflow: hidden;
+  }
+
+  .glass-table thead {
+    @apply sticky top-0 z-10;
+    background: linear-gradient(to bottom,
+        rgba(249, 250, 251, 0.95) 0%,
+        rgba(249, 250, 251, 0.85) 100%);
+    backdrop-filter: blur(24px) saturate(180%);
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.8) inset,
+      0 4px 16px -2px rgba(0, 0, 0, 0.04);
+  }
+
+  .glass-table th {
+    @apply px-6 py-4 text-left text-sm font-semibold text-gray-600 tracking-wide;
+    border-bottom: 1px solid rgba(229, 231, 235, 0.5);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .glass-table tbody tr {
+    @apply relative;
+    background: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(10px) saturate(150%);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    will-change: transform, background;
+  }
+
+  .glass-table tbody tr::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.5) 50%,
+        rgba(255, 255, 255, 0) 100%);
+    opacity: 0;
+    transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    pointer-events: none;
+  }
+
+  .glass-table tbody tr:hover {
+    background: rgba(255, 255, 255, 0.75);
+    transform: translateX(4px) scale(1.005);
+    box-shadow: -2px 0 0 rgb(var(--color-primary)),
+      0 4px 16px rgba(0, 0, 0, 0.06),
+      0 2px 8px rgba(0, 0, 0, 0.04);
+    z-index: 1;
+  }
+
+  .glass-table tbody tr:hover::after {
+    opacity: 1;
+  }
+
+  .glass-table td {
+    @apply px-6 py-4 text-sm;
+    border-bottom: 1px solid rgba(229, 231, 235, 0.3);
+  }
+
+  /* Progress bar */
+  .progress-bar {
+    @apply w-full h-2 rounded-full overflow-hidden;
+    background: rgba(229, 231, 235, 0.4);
+    backdrop-filter: blur(10px);
+  }
+
+  .progress-fill {
+    @apply h-full rounded-full transition-all duration-500;
+    background: linear-gradient(90deg, rgb(var(--color-primary)), rgb(var(--color-primary-dark)));
+    box-shadow: 0 0 10px rgba(var(--color-primary), 0.5);
+  }
+
+  /* Icon container - purposeful and delightful */
+  .icon-container {
+    @apply inline-flex items-center justify-center rounded-2xl relative;
+    background: linear-gradient(135deg,
+        rgba(var(--color-primary), 0.12) 0%,
+        rgba(var(--color-primary), 0.08) 100%);
+    backdrop-filter: blur(10px) saturate(150%);
+    box-shadow: 0 4px 12px rgba(var(--color-primary), 0.15),
+      inset 0 1px 1px rgba(255, 255, 255, 0.5);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    will-change: transform, box-shadow;
+  }
+
+  .icon-container::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    border-radius: inherit;
+    padding: 2px;
+    background: linear-gradient(135deg,
+        rgba(var(--color-primary), 0.3) 0%,
+        rgba(var(--color-primary), 0) 50%,
+        rgba(var(--color-primary), 0.2) 100%);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .icon-container:hover {
+    transform: scale(1.08) translateY(-2px);
+    box-shadow: 0 8px 24px rgba(var(--color-primary), 0.28),
+      0 4px 12px rgba(var(--color-primary), 0.15),
+      inset 0 1px 1px rgba(255, 255, 255, 0.7);
+  }
+
+  .icon-container:hover::before {
+    opacity: 1;
+  }
+
+  .icon-container:active {
+    transform: scale(1.02) translateY(0);
+    transition-duration: 0.15s;
+  }
+
+  /* Loading spinner */
+  .spinner {
+    @apply inline-block w-6 h-6 border-3 border-current border-t-transparent rounded-full;
+    animation: spin 0.8s linear infinite;
+  }
+
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  /* Pulse animation */
+  .pulse-glow {
+    animation: pulseGlow 2s ease-in-out infinite;
+  }
+
+  @keyframes pulseGlow {
+
+    0%,
+    100% {
+      box-shadow: 0 0 20px rgba(var(--color-primary), 0.4);
+    }
+
+    50% {
+      box-shadow: 0 0 40px rgba(var(--color-primary), 0.6);
+    }
+  }
+
+  /* Smooth transitions for all interactive elements */
+  button,
+  input,
+  select,
+  textarea {
+    @apply transition-all duration-300 ease-out;
+  }
+
+  /* iOS 2025 Enhanced Button Styles */
+  .btn-ios {
+    @apply px-6 py-3.5 rounded-[14px] font-semibold text-[15px] transition-all duration-200;
+    box-shadow: var(--depth-subtle), inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+
+  .btn-ios:active {
+    transform: scale(0.96);
+    transition-duration: 100ms;
+  }
+
+  .btn-ios-primary {
+    @apply btn-ios text-white;
+    background: rgb(var(--color-primary));
+  }
+
+  .btn-ios-primary:hover {
+    background: rgb(var(--color-primary-light));
+    box-shadow: 0 2px 8px rgba(var(--color-primary), 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  }
+
+  .btn-ios-secondary {
+    @apply btn-ios;
+    background: rgb(var(--color-gray-100));
+    color: rgb(var(--color-gray-900));
+  }
+
+  .btn-ios-secondary:hover {
+    background: rgb(var(--color-gray-200));
+  }
+
+  /* Link buttons - remove default link styling */
+  a[class*="px-"],
+  a[class*="py-"],
+  a.no-link-style,
+  nav a,
+  .nav-item a {
+    text-decoration: none !important;
+  }
+
+  a[class*="px-"]:hover,
+  a[class*="py-"]:hover,
+  nav a:hover,
+  .nav-item a:hover {
+    text-decoration: none !important;
+  }
+
+  /* Selection styling with strong contrast */
+  *::selection,
+  input::selection,
+  textarea::selection {
+    background: rgb(var(--color-primary));
+    color: #ffffff;
+  }
+
+  *::-moz-selection,
+  input::-moz-selection,
+  textarea::-moz-selection {
+    background: rgb(var(--color-primary));
+    color: #ffffff;
+  }
+
+  /* Scrollbar styling */
+  ::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: rgba(243, 244, 246, 0.5);
+    border-radius: 10px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: rgba(156, 163, 175, 0.5);
+    border-radius: 10px;
+    border: 3px solid transparent;
+    background-clip: padding-box;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba(107, 114, 128, 0.7);
+    background-clip: padding-box;
+  }
+
+  /* Blue scrollbar for email inbox list */
+  .scrollbar-blue::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+  }
+
+  .scrollbar-blue::-webkit-scrollbar-track {
+    background: rgba(219, 234, 254, 0.3);
+    border-radius: 10px;
+  }
+
+  .scrollbar-blue::-webkit-scrollbar-thumb {
+    background: rgba(37, 99, 235, 0.5);
+    border-radius: 10px;
+    border: 3px solid transparent;
+    background-clip: padding-box;
+  }
+
+  .scrollbar-blue::-webkit-scrollbar-thumb:hover {
+    background: rgba(37, 99, 235, 0.8);
+    background-clip: padding-box;
+  }
+
+  /* Floating animation */
+  @keyframes float {
+
+    0%,
+    100% {
+      transform: translateY(0px);
+    }
+
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  .float-animation {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  /* Shimmer effect for loading states */
+  .shimmer {
+    background: linear-gradient(90deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.5) 50%,
+        rgba(255, 255, 255, 0) 100%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+  }
+
+  @keyframes shimmer {
+    0% {
+      background-position: -200% 0;
+    }
+
+    100% {
+      background-position: 200% 0;
+    }
+  }
+
+  /* Toast slide-in animation */
+  @keyframes slideInRight {
+    from {
+      opacity: 0;
+      transform: translateX(400px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  .animate-slide-in-right {
+    animation: slideInRight 0.4s cubic-bezier(0.32, 0.72, 0, 1);
+  }
+
+  /* Google Sign-In Button Styling */
+  .google-signin-wrapper {
+    @apply w-full;
+  }
+
+  .google-signin-wrapper>div {
+    @apply w-full flex justify-center;
+  }
+
+  .google-signin-wrapper iframe {
+    @apply rounded-full;
+  }
+}
+
+/* Dark mode support (future) */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-glass-bg: 30 30 30;
+    --color-glass-border: 60 60 60;
+  }
+
+  body {
+    @apply bg-gradient-to-br from-gray-900 via-blue-900/20 to-purple-900/10 text-gray-100;
+  }
+
+  .card {
+    background: rgba(30, 30, 30, 0.7);
+    border-color: rgba(60, 60, 60, 0.3);
+  }
+
+  .input {
+    background: rgba(30, 30, 30, 0.8);
+    border-color: rgba(60, 60, 60, 0.4);
+    color: white;
+  }
+
+  .glass-header {
+    background: rgba(30, 30, 30, 0.8);
+    border-bottom-color: rgba(60, 60, 60, 0.3);
+  }
+}
+
+/* Mobile-First Responsive Utilities - 2030 Standards */
+@layer utilities {
+
+  /* Container queries support */
+  .container-responsive {
+    container-type: inline-size;
+    width: 100%;
+  }
+
+  /* Safe area insets for notched devices */
+  .safe-top {
+    padding-top: max(1rem, env(safe-area-inset-top));
+  }
+
+  .safe-bottom {
+    padding-bottom: max(1rem, env(safe-area-inset-bottom));
+  }
+
+  .safe-left {
+    padding-left: max(1rem, env(safe-area-inset-left));
+  }
+
+  .safe-right {
+    padding-right: max(1rem, env(safe-area-inset-right));
+  }
+
+  /* Fluid typography */
+  .text-fluid-xs {
+    font-size: clamp(0.75rem, 2vw, 0.875rem);
+  }
+
+  .text-fluid-sm {
+    font-size: clamp(0.875rem, 2.5vw, 1rem);
+  }
+
+  .text-fluid-base {
+    font-size: clamp(1rem, 3vw, 1.125rem);
+  }
+
+  .text-fluid-lg {
+    font-size: clamp(1.125rem, 3.5vw, 1.25rem);
+  }
+
+  .text-fluid-xl {
+    font-size: clamp(1.25rem, 4vw, 1.5rem);
+  }
+
+  .text-fluid-2xl {
+    font-size: clamp(1.5rem, 5vw, 2rem);
+  }
+
+  .text-fluid-3xl {
+    font-size: clamp(2rem, 6vw, 2.5rem);
+  }
+
+  .text-fluid-4xl {
+    font-size: clamp(2.5rem, 8vw, 3.5rem);
+  }
+
+  /* Fluid spacing */
+  .space-fluid-sm {
+    gap: clamp(0.5rem, 2vw, 1rem);
+  }
+
+  .space-fluid-md {
+    gap: clamp(1rem, 3vw, 1.5rem);
+  }
+
+  .space-fluid-lg {
+    gap: clamp(1.5rem, 4vw, 2rem);
+  }
+
+  /* Hide scrollbar but keep functionality */
+  .scrollbar-hidden {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hidden::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Touch-friendly tap targets */
+  .tap-target {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  /* Prevent text selection on interactive elements */
+  .no-select {
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+  }
+
+  /* GPU acceleration for smooth animations */
+  .gpu-accelerated {
+    transform: translateZ(0);
+    will-change: transform;
+  }
+
+  /* Optimize for 120Hz displays */
+  @media (prefers-reduced-motion: no-preference) {
+    .smooth-120 {
+      transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+      transition-duration: 200ms;
+    }
+  }
+}
+
+/* iOS 2025 Mobile Design System */
+@media (max-width: 768px) {
+
+  /* Optimize button sizes for touch - iOS standards */
+  .btn-primary,
+  .btn-secondary {
+    @apply px-6 py-4 text-base font-semibold;
+    min-height: 52px;
+    border-radius: 16px;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+
+  /* Enhanced tap feedback */
+  .btn-primary:active,
+  .btn-secondary:active {
+    transform: scale(0.96);
+    transition-duration: 100ms;
+  }
+
+  /* iOS-style cards with proper depth */
+  .card {
+    @apply p-5 sm:p-6;
+    border-radius: 20px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06),
+      0 1px 4px rgba(0, 0, 0, 0.04);
+  }
+
+  /* Bottom sheet modals - iOS native style */
+  .modal-content {
+    border-radius: 24px 24px 0 0;
+    max-height: 92vh;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    animation: slideUpMobile 0.35s cubic-bezier(0.32, 0.72, 0, 1);
+  }
+
+  @keyframes slideUpMobile {
+    from {
+      opacity: 0;
+      transform: translateY(100%);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* iOS-style handle for bottom sheets */
+  .modal-content::before {
+    content: '';
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 36px;
+    height: 5px;
+    background: rgba(0, 0, 0, 0.15);
+    border-radius: 3px;
+  }
+
+  /* Make tables horizontally scrollable with momentum */
+  .glass-table-container {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x proximity;
+    border-radius: 16px;
+  }
+
+  /* iOS-style input fields with proper sizing */
+  .input {
+    @apply px-5 py-4 text-base;
+    min-height: 52px;
+    border-radius: 14px;
+    font-size: 16px !important;
+    /* Prevent iOS zoom */
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  /* Enhanced focus states for mobile */
+  .input:focus {
+    transform: none;
+    /* Remove transform on mobile for stability */
+  }
+
+  /* Touch-optimized navigation */
+  .nav-item {
+    @apply px-5 py-4;
+    min-height: 52px;
+    border-radius: 14px;
+  }
+
+  /* iOS spring animation for buttons */
+  @supports (-webkit-touch-callout: none) {
+
+    button,
+    a[class*="px-"] {
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    button:active,
+    a[class*="px-"]:active {
+      transform: scale(0.95);
+    }
+  }
+
+  /* Improve touch targets for icons */
+  button svg,
+  a svg {
+    pointer-events: none;
+  }
+
+  /* iOS-style list items */
+  .list-item {
+    min-height: 56px;
+    padding: 14px 16px;
+    border-radius: 12px;
+  }
+
+  /* Enhanced scroll performance */
+  .scroll-container {
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: smooth;
+    overscroll-behavior: contain;
+  }
+
+  /* iOS-style separators */
+  .separator {
+    height: 0.5px;
+    background: rgba(60, 60, 67, 0.18);
+    margin: 0 16px;
+  }
+
+  /* Pull-to-refresh indicator space */
+  .ptr-container {
+    padding-top: 60px;
+    margin-top: -60px;
+  }
+
+  /* iOS-style alert dialogs */
+  .alert-dialog {
+    border-radius: 14px;
+    padding: 20px;
+    backdrop-filter: blur(40px) saturate(180%);
+  }
+
+  /* Haptic-style visual feedback */
+  .haptic-feedback:active {
+    opacity: 0.7;
+    transition: opacity 0.1s;
+  }
+
+  /* iOS-style segmented control */
+  .segmented-control {
+    background: rgba(118, 118, 128, 0.12);
+    border-radius: 10px;
+    padding: 2px;
+  }
+
+  .segmented-control button {
+    border-radius: 8px;
+    min-height: 32px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  /* Safe area adjustments for notched devices */
+  .mobile-header {
+    padding-top: max(14px, env(safe-area-inset-top));
+  }
+
+  .mobile-footer {
+    padding-bottom: max(14px, env(safe-area-inset-bottom));
+  }
+
+  /* iOS-style floating action button */
+  .fab {
+    position: fixed;
+    bottom: max(24px, calc(24px + env(safe-area-inset-bottom)));
+    right: 20px;
+    width: 56px;
+    height: 56px;
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15),
+      0 4px 12px rgba(0, 0, 0, 0.1);
+    z-index: 40;
+  }
+
+  /* iOS keyboard avoidance */
+  .keyboard-aware {
+    transition: transform 0.3s cubic-bezier(0.32, 0.72, 0, 1);
+  }
+
+  /* Smooth page transitions */
+  .page-transition {
+    animation: pageSlide 0.35s cubic-bezier(0.32, 0.72, 0, 1);
+  }
+
+  @keyframes pageSlide {
+    from {
+      opacity: 0;
+      transform: translateX(20px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  /* iOS-style context menu */
+  .context-menu {
+    border-radius: 14px;
+    overflow: hidden;
+    backdrop-filter: blur(40px) saturate(180%);
+    background: rgba(255, 255, 255, 0.94);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+  }
+
+  .context-menu-item {
+    min-height: 48px;
+    padding: 12px 16px;
+    font-size: 16px;
+    transition: background 0.15s;
+  }
+
+  .context-menu-item:active {
+    background: rgba(0, 0, 0, 0.05);
+  }
+
+  /* iOS loading states */
+  .loading-shimmer {
+    background: linear-gradient(90deg,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.8) 50%,
+        rgba(255, 255, 255, 0) 100%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s ease-in-out infinite;
+  }
+
+  /* Enhanced typography for mobile */
+  h1 {
+    font-size: clamp(2rem, 8vw, 3rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+
+  h2 {
+    font-size: clamp(1.5rem, 6vw, 2.25rem);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+  }
+
+  h3 {
+    font-size: clamp(1.25rem, 5vw, 1.75rem);
+    line-height: 1.2;
+  }
+
+  /* iOS-style badges */
+  .badge-ios {
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+  }
+
+  /* Prevent overscroll on modals */
+  .modal-no-scroll {
+    overscroll-behavior: contain;
+    position: fixed;
+    width: 100%;
+  }
+}
+
+/* Tablet optimizations */
+@media (min-width: 769px) and (max-width: 1024px) {
+
+  /* Slightly larger than mobile but not full desktop */
+  .card {
+    @apply p-6 rounded-3xl;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    @apply px-6 py-3;
+  }
+}
+
+/* Desktop enhancements - 2030 standards */
+@media (min-width: 1025px) {
+
+  /* Subtle hover states that feel responsive */
+  .interactive-hover {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .interactive-hover:hover {
+    transform: translateY(-2px) scale(1.01);
+  }
+
+  /* Parallax depth on scroll (optional) */
+  .depth-layer-1 {
+    transform: translateZ(0);
+  }
+
+  .depth-layer-2 {
+    transform: translateZ(20px);
+  }
+
+  .depth-layer-3 {
+    transform: translateZ(40px);
+  }
+}
+
+/* High DPI displays */
+@media (-webkit-min-device-pixel-ratio: 2),
+(min-resolution: 192dpi) {
+
+  /* Sharper borders and shadows */
+  .card,
+  .btn-primary,
+  .btn-secondary {
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+  }
+}
+
+/* Email Body Content Styles */
+.email-body-content {
+  @apply text-gray-900;
+  line-height: 1.6;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+
+  /* Handle long URLs and prevent layout breaking */
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+/* URL and long text handling */
+.break-words {
+  word-break: break-word;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+.html-email-body {
+  @apply text-gray-900;
+
+  /* Reset and normalize email HTML */
+  & * {
+    max-width: 100% !important;
+    box-sizing: border-box;
+  }
+
+  /* Handle images responsively */
+  & img {
+    max-width: 100% !important;
+    height: auto !important;
+    display: block;
+    margin: 0.5rem 0;
+    border-radius: 0.5rem;
+    @apply shadow-sm;
+  }
+
+  /* Handle tables (common in email layouts) */
+  & table {
+    max-width: 100% !important;
+    width: auto !important;
+    border-collapse: collapse;
+    margin: 1rem 0;
+  }
+
+  & td,
+  & th {
+    padding: 0.5rem;
+    @apply border border-gray-200;
+  }
+
+  /* Typography */
+  & p {
+    margin: 0.75rem 0;
+    @apply text-sm sm:text-base text-gray-700;
+  }
+
+  & h1 {
+    @apply text-xl sm:text-2xl font-bold text-gray-900 mt-4 mb-2;
+  }
+
+  & h2 {
+    @apply text-lg sm:text-xl font-bold text-gray-900 mt-3 mb-2;
+  }
+
+  & h3 {
+    @apply text-base sm:text-lg font-semibold text-gray-900 mt-2 mb-1;
+  }
+
+  & a {
+    @apply text-blue-600 hover:text-blue-700;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    text-decoration-thickness: 1px;
+    word-break: break-word;
+    overflow-wrap: break-word;
+    transition: all 0.2s ease;
+  }
+
+  & a:hover {
+    @apply text-blue-800 bg-blue-50;
+    text-decoration-thickness: 2px;
+    padding: 0 2px;
+    margin: 0 -2px;
+    border-radius: 3px;
+  }
+
+  /* Style plain URLs in text */
+  & a[href^="http"],
+  & a[href^="https"] {
+    font-family: ui-monospace, 'SF Mono', Monaco, 'Cascadia Code', 'Roboto Mono', Consolas, monospace;
+    font-size: 0.9em;
+    @apply bg-gray-50 px-1 rounded;
+  }
+
+  & ul,
+  & ol {
+    @apply ml-5 my-2;
+  }
+
+  & li {
+    @apply my-1 text-sm sm:text-base text-gray-700;
+  }
+
+  & blockquote {
+    @apply border-l-4 border-gray-300 pl-4 my-3 italic text-gray-600;
+  }
+
+  & pre {
+    @apply bg-gray-100 rounded-lg p-3 my-2 overflow-x-auto text-xs sm:text-sm;
+  }
+
+  & code {
+    @apply bg-gray-100 px-1.5 py-0.5 rounded text-xs sm:text-sm font-mono;
+  }
+
+  /* Handle divs and containers */
+  & div {
+    max-width: 100% !important;
+  }
+
+  /* Force responsive widths on fixed-width email elements */
+  & *[width] {
+    width: auto !important;
+    max-width: 100% !important;
+  }
+
+  & *[height] {
+    height: auto !important;
+  }
+
+  /* Handle email signatures */
+  & .gmail_signature,
+  & [data-smartmail="gmail_signature"] {
+    @apply mt-4 pt-4 border-t border-gray-200 text-sm text-gray-600;
+  }
+
+  /* Strip out problematic email client styles */
+  & style {
+    display: none !important;
+  }
+}
+
+/* Mobile email optimizations */
+@media (max-width: 640px) {
+  .html-email-body {
+    & table {
+      font-size: 0.875rem;
+    }
+
+    & img {
+      max-width: 100% !important;
+      width: 100% !important;
+      height: auto !important;
+    }
+
+    & td,
+    & th {
+      padding: 0.375rem;
+      font-size: 0.875rem;
+    }
+  }
+}
+
+
+@layer components {
+
+  /* Gradient Border Hover Effect */
+  .hover-gradient-border {
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+    /* Reserve space for border */
+  }
+
+  .hover-gradient-border:hover {
+    background: linear-gradient(#fff 0 0) padding-box,
+      linear-gradient(to right, #BEDEFD 0%, #0081FF 82%) border-box;
+    /* Primary to lighter blue */
+    border: 2px solid transparent;
+    /* Ensure border is transparent to show gradient */
+    color: #111827 !important;
+    /* Force text color to gray-900 */
+    box-shadow: 0 0 30px rgba(0, 129, 255, 0.6);
+    transform: translateY(-1px);
+  }
+}

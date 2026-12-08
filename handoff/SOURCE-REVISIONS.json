@@ -1,0 +1,40 @@
+{
+  "packaged_on": "2026-12-03",
+  "timezone": "America/New_York",
+  "components": [
+    {
+      "directory": "lightspace-app",
+      "repository": "lightspace-investor-demo",
+      "commit": "7cfa4f7e98d8b7a8d6ee013dcee6ce4ab1580cd5",
+      "included_source_files": 75,
+      "method": "Exact committed file bytes; no Git history, dependency folders, runtime data or deployment archives."
+    },
+    {
+      "directory": "connected-demo-backend",
+      "repository": "docuscout-growth-funnel",
+      "commit": "1eb7750493337dd340757b9c136cfe45267088d1",
+      "included_source_files": 172,
+      "method": "Exact committed file bytes; no Git history, dependency folders, runtime data or deployment archives.",
+      "additional_exclusions": [
+        "backend/README.md: legacy credential-format examples; use START-HERE.md instead."
+      ]
+    },
+    {
+      "directory": "experimental-native-pilot",
+      "repository": "docuscout-private-pilot-browser",
+      "commit": "13837a48f31647b18172e64e01a57e9d354bac4f",
+      "included_source_files": 287,
+      "method": "Exact committed file bytes; no Git history, dependency folders, runtime data or deployment archives.",
+      "additional_exclusions": [
+        "backend/README.md: legacy credential-format examples; use START-HERE.md instead."
+      ]
+    },
+    {
+      "directory": "platform-contract",
+      "repository": "lightspace-native-contract",
+      "commit": "5cf340db3531e7c27ab487a4b2bc00637ac4cb0c",
+      "included_source_files": 2,
+      "method": "Exact committed file bytes; no Git history, dependency folders, runtime data or deployment archives."
+    }
+  ]
+}

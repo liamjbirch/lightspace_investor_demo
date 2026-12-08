@@ -1,0 +1,37 @@
+app = 'lightspace-docuscout-demo'
+primary_region = 'iad'
+kill_signal = 'SIGTERM'
+kill_timeout = 30
+
+[build]
+  dockerfile = 'Dockerfile.lightspace'
+
+[env]
+  DEMO_ORIGIN = 'https://lightspace-docuscout-demo.fly.dev'
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = 'stop'
+  auto_start_machines = true
+  min_machines_running = 0
+  [http_service.concurrency]
+    type = 'requests'
+    soft_limit = 20
+    hard_limit = 40
+  [[http_service.checks]]
+    interval = '20s'
+    timeout = '5s'
+    grace_period = '40s'
+    method = 'GET'
+    path = '/health'
+
+[[mounts]]
+  source = 'lightspace_demo_data'
+  destination = '/data'
+  initial_size = '1gb'
+
+[[vm]]
+  cpu_kind = 'shared'
+  cpus = 1
+  memory = '512mb'

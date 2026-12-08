@@ -1,0 +1,55 @@
+{
+  "id": "bidgrove-quote-pack",
+  "version": "1",
+  "vendor": "Bidgrove",
+  "title": "Bidgrove Quote Pack",
+  "status": "preview",
+  "paymentRail": "lightspace_native",
+  "purchasable": false,
+  "serviceFee": null,
+  "settlementAvailable": false,
+  "description": "Turn your price list and project quantities into a checked, traceable quote pack.",
+  "deliverables": [
+    "Itemized quote",
+    "Customer-safe CSV",
+    "Printable quote and scope",
+    "Source-row trace and exceptions"
+  ],
+  "exclusions": [
+    "Site inspection",
+    "Sourcing or verifying market prices",
+    "Tax calculation",
+    "Contractor execution",
+    "Token conversion"
+  ],
+  "fulfillment": "Bidgrove software calculates from the supplied rates. Final exports require every line to pass validation.",
+  "limits": {
+    "catalogBytes": 5000000,
+    "catalogRows": 10000,
+    "requestLines": 100,
+    "quantityMin": 1,
+    "quantityMax": 10000
+  },
+  "intake": {
+    "title": "Project title, 1 to 160 characters",
+    "brief": "Scope supplied by the buyer, 1 to 4000 characters",
+    "catalogName": "Source filename, 1 to 120 characters",
+    "csv": "CSV: sku, description, price, unit, currency; optional cost and expires",
+    "request": "One whole quantity, unit and exact SKU per line. Example: 4 HR BRUSH-HR"
+  },
+  "units": [
+    "EA",
+    "BOX",
+    "PACK",
+    "SET",
+    "HR",
+    "DAY"
+  ],
+  "sourceCurrencies": [
+    "USD",
+    "CAD",
+    "EUR",
+    "GBP"
+  ],
+  "paymentNotice": "The quote total describes the requested work. The Bidgrove service fee in LightSpace tokens is not set. Orders are not open."
+}

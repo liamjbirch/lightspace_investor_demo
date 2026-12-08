@@ -1,0 +1,25 @@
+FROM node:24-bookworm-slim@sha256:dc26ae92c9fb15cf6b1d63e20f0944b2efe0f115b20e00be48fb23fceb061c54 AS api
+WORKDIR /source/backend
+COPY backend/package.json backend/package-lock.json ./
+RUN npm ci --ignore-scripts --no-audit --no-fund
+COPY backend/src ./src
+COPY backend/tsconfig.json ./
+RUN npm run build && npm prune --omit=dev --ignore-scripts --no-audit --no-fund
+
+FROM postgres:17-bookworm@sha256:40865bc877a289da75963d97d72b59633f639fc5af7a4e856bfa3714cae5b536
+COPY --from=api /usr/local/bin/node /usr/local/bin/node
+WORKDIR /app/backend
+COPY --from=api /source/backend/node_modules ./node_modules
+COPY --from=api /source/backend/dist ./dist
+COPY backend/migrations ./migrations
+COPY database/schema.sql /app/database/schema.sql
+COPY integrations/lightspace/hosted /app/hosted
+COPY integrations/lightspace/schema.sql /app/hosted/demo-schema.sql
+COPY hosted-web.local /app/web
+COPY growth /app/growth
+# Public build files must be readable by the unprivileged application user.
+RUN chmod -R a+rX /app/web /app/growth
+ARG DEMO_SOURCE_REVISION=development
+ENV DEMO_SOURCE_REVISION=$DEMO_SOURCE_REVISION
+EXPOSE 8080
+ENTRYPOINT ["node","/app/hosted/runtime.cjs"]

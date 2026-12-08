@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-03",
+  "timezone": "America/New_York",
+  "committed_source_files_matched": {
+    "lightspace-app": 75,
+    "connected-demo-backend": 172,
+    "experimental-native-pilot": 287,
+    "platform-contract": 2
+  },
+  "live_read_only_checks": [
+    {
+      "url": "https://lightspace-docuscout-demo.fly.dev/tour",
+      "status": 200,
+      "content_type": "text/html; charset=UTF-8"
+    },
+    {
+      "url": "https://lightspace-docuscout-demo.fly.dev/health",
+      "status": 200,
+      "content_type": "application/json; charset=utf-8",
+      "body": {
+        "status": "ready",
+        "engine": "docuscout-demo",
+        "mode": "demo",
+        "paymentStatus": "not_connected",
+        "revision": "45e2f4d23a4ca616e03420673358b212c7b23e90"
+      }
+    }
+  ],
+  "static_preview_http_and_asset_checks": {
+    "passed": true,
+    "assets_checked": 2
+  },
+  "known_credential_pattern_files": [],
+  "pdf_pages_visually_reviewed": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "note": "Bounded packaging checks, not a security audit, production acceptance or complete browser journey."
+}

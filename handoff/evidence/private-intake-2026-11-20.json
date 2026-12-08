@@ -1,0 +1,439 @@
+{
+  "passed": true,
+  "mode": "isolated_local_fictional_records",
+  "baseline": false,
+  "sourceBase": "dace3627e1712208606285c024bb124340fe8bd9",
+  "productionDeployed": false,
+  "actualOperatorAccepted": false,
+  "credentialsProvisioned": false,
+  "realFundsMoved": false,
+  "newRuntimeProvisioned": false,
+  "startedAt": "2026-11-20T14:20:46.034Z",
+  "stages": [
+    {
+      "name": "Existing original password login used for two separate fictional users; no public signup or external identity provider"
+    },
+    {
+      "name": "Inactive private enrollment blocks intake and order workspace"
+    },
+    {
+      "name": "Private API closes registration, external connectors and test writes; anonymous, buyer, peer and wrong tenant cannot import"
+    },
+    {
+      "name": "Oversized, duplicate-normalized and invalid-price imports fail without writing rows"
+    },
+    {
+      "name": "A mid-import database fault rolls back products and categories atomically"
+    },
+    {
+      "name": "Two concurrent final-slot imports keep exactly 50 SKUs; retry/upsert is stable and other users cannot read supplier costs"
+    },
+    {
+      "name": "Original create/read accepts ten lines and one currency; direct issuance rejects eleven lines, including mixed-case private route checks"
+    },
+    {
+      "name": "Imported original quote reaches customer HTML/JSON/CSV only after fixture settlement and delivery; private costs/metadata and other identities are excluded"
+    },
+    {
+      "name": "Current database membership, deactivation and restart are enforced; production provider remains closed"
+    },
+    {
+      "name": "Incomplete pilot configuration fails closed; unconfigured original bulk route still works and the production payment router rejects orders"
+    }
+  ],
+  "requests": [
+    {
+      "method": "POST",
+      "route": "/auth/login",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "route": "/auth/login",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "route": "/products/bulk",
+      "status": 403
+    },
+    {
+      "method": "GET",
+      "route": "/lightspace-native/workspace",
+      "status": 403
+    },
+    {
+      "method": "POST",
+      "route": "/auth/signup",
+      "status": 403
+    },
+    {
+      "method": "POST",
+      "route": "/auth/google",
+      "status": 403
+    },
+    {
+      "method": "POST",
+      "route": "/integrations/postgres",
+      "status": 403
+    },
+    {
+      "method": "POST",
+      "route": "/admin/migrate",
+      "status": 403
+    },
+    {
+      "method": "POST",
+      "route": "/ai",
+      "status": 403
+    },
+    {
+      "method": "GET",
+      "route": "/products",
+      "status": 401
+    },
+    {
+      "method": "GET",
+      "route": "/quotes",
+      "status": 401
+    },
+    {
+      "method": "POST",
+      "route": "/products/bulk",
+      "status": 403
+    },
+    {
+      "method": "POST",
+      "route": "/products/bulk",
+      "status": 403
+    },
+    {
+      "method": "POST",
+      "route": "/products/bulk",
+      "status": 403
+    },
+    {
+      "method": "POST",
+      "route": "/quotes/test",
+      "status": 403
+    },
+    {
+      "method": "POST",
+      "route": "/quotes/TEST",
+      "status": 403
+    },
+    {
+      "method": "POST",
+      "route": "/QuOtEs/TeSt/",
+      "status": 403
+    },
+    {
+      "method": "POST",
+      "route": "/PrOdUcTs/BULK",
+      "status": 403
+    },
+    {
+      "method": "POST",
+      "route": "/AuTh/SiGnUp",
+      "status": 403
+    },
+    {
+      "method": "POST",
+      "route": "/products/bulk",
+      "status": 400
+    },
+    {
+      "method": "POST",
+      "route": "/products/bulk",
+      "status": 400
+    },
+    {
+      "method": "POST",
+      "route": "/products/bulk",
+      "status": 400
+    },
+    {
+      "method": "POST",
+      "route": "/products/bulk",
+      "status": 500
+    },
+    {
+      "method": "POST",
+      "route": "/products/bulk",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "route": "/products",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "route": "/products/bulk",
+      "status": 409
+    },
+    {
+      "method": "POST",
+      "route": "/products",
+      "status": 409
+    },
+    {
+      "method": "GET",
+      "route": "/products",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/products/c02cc0ff-24ac-42ce-875f-01eb740d8e3c",
+      "status": 403
+    },
+    {
+      "method": "GET",
+      "route": "/quotes",
+      "status": 403
+    },
+    {
+      "method": "GET",
+      "route": "/products/c02cc0ff-24ac-42ce-875f-01eb740d8e3c",
+      "status": 403
+    },
+    {
+      "method": "GET",
+      "route": "/quotes",
+      "status": 403
+    },
+    {
+      "method": "GET",
+      "route": "/products/c02cc0ff-24ac-42ce-875f-01eb740d8e3c",
+      "status": 403
+    },
+    {
+      "method": "GET",
+      "route": "/quotes",
+      "status": 403
+    },
+    {
+      "method": "PUT",
+      "route": "/products/c02cc0ff-24ac-42ce-875f-01eb740d8e3c",
+      "status": 403
+    },
+    {
+      "method": "POST",
+      "route": "/quotes",
+      "status": 400
+    },
+    {
+      "method": "POST",
+      "route": "/QuOtEs/",
+      "status": 400
+    },
+    {
+      "method": "POST",
+      "route": "/quotes",
+      "status": 400
+    },
+    {
+      "method": "POST",
+      "route": "/quotes",
+      "status": 400
+    },
+    {
+      "method": "POST",
+      "route": "/quotes",
+      "status": 400
+    },
+    {
+      "method": "POST",
+      "route": "/quotes",
+      "status": 201
+    },
+    {
+      "method": "GET",
+      "route": "/quotes/f5d4dc8c-e632-43a5-9a12-a323ec989a96",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/quotes/f5d4dc8c-e632-43a5-9a12-a323ec989a96",
+      "status": 403
+    },
+    {
+      "method": "GET",
+      "route": "/quotes/f5d4dc8c-e632-43a5-9a12-a323ec989a96",
+      "status": 403
+    },
+    {
+      "method": "GET",
+      "route": "/quotes/f5d4dc8c-e632-43a5-9a12-a323ec989a96",
+      "status": 403
+    },
+    {
+      "method": "POST",
+      "route": "/lightspace-native/orders",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "route": "/lightspace-native/orders/50c1fe14-8b6a-45b5-872d-101fa9a22f32/ISSUE",
+      "status": 400
+    },
+    {
+      "method": "POST",
+      "route": "/LiGhTsPaCe-NaTiVe/OrDeRs/50c1fe14-8b6a-45b5-872d-101fa9a22f32/CoRrEcTiOn-PrOpOsAl",
+      "status": 400
+    },
+    {
+      "method": "POST",
+      "route": "/lightspace-native/orders/50c1fe14-8b6a-45b5-872d-101fa9a22f32/issue",
+      "status": 409
+    },
+    {
+      "method": "POST",
+      "route": "/lightspace-native/orders/50c1fe14-8b6a-45b5-872d-101fa9a22f32/issue",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "route": "/lightspace-native/orders/50c1fe14-8b6a-45b5-872d-101fa9a22f32/accept-scope",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "route": "/lightspace-native/orders/50c1fe14-8b6a-45b5-872d-101fa9a22f32/terms",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "route": "/lightspace-native/orders/50c1fe14-8b6a-45b5-872d-101fa9a22f32/accept-terms",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/lightspace-native/orders/50c1fe14-8b6a-45b5-872d-101fa9a22f32/customer-copy",
+      "status": 409
+    },
+    {
+      "method": "POST",
+      "route": "/lightspace-native/orders/50c1fe14-8b6a-45b5-872d-101fa9a22f32/reconcile",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "route": "/lightspace-native/orders/50c1fe14-8b6a-45b5-872d-101fa9a22f32/deliver",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/lightspace-native/orders/50c1fe14-8b6a-45b5-872d-101fa9a22f32/customer-copy",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/lightspace-native/orders/50c1fe14-8b6a-45b5-872d-101fa9a22f32/customer-copy",
+      "status": 401
+    },
+    {
+      "method": "GET",
+      "route": "/lightspace-native/orders/50c1fe14-8b6a-45b5-872d-101fa9a22f32/customer-copy",
+      "status": 403
+    },
+    {
+      "method": "GET",
+      "route": "/lightspace-native/orders/50c1fe14-8b6a-45b5-872d-101fa9a22f32/customer-copy",
+      "status": 403
+    },
+    {
+      "method": "GET",
+      "route": "/lightspace-native/orders/50c1fe14-8b6a-45b5-872d-101fa9a22f32/customer-copy/json",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/lightspace-native/orders/50c1fe14-8b6a-45b5-872d-101fa9a22f32/customer-copy/json",
+      "status": 401
+    },
+    {
+      "method": "GET",
+      "route": "/lightspace-native/orders/50c1fe14-8b6a-45b5-872d-101fa9a22f32/customer-copy/json",
+      "status": 403
+    },
+    {
+      "method": "GET",
+      "route": "/lightspace-native/orders/50c1fe14-8b6a-45b5-872d-101fa9a22f32/customer-copy/json",
+      "status": 403
+    },
+    {
+      "method": "GET",
+      "route": "/lightspace-native/orders/50c1fe14-8b6a-45b5-872d-101fa9a22f32/customer-copy/csv",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/lightspace-native/orders/50c1fe14-8b6a-45b5-872d-101fa9a22f32/customer-copy/csv",
+      "status": 401
+    },
+    {
+      "method": "GET",
+      "route": "/lightspace-native/orders/50c1fe14-8b6a-45b5-872d-101fa9a22f32/customer-copy/csv",
+      "status": 403
+    },
+    {
+      "method": "GET",
+      "route": "/lightspace-native/orders/50c1fe14-8b6a-45b5-872d-101fa9a22f32/customer-copy/csv",
+      "status": 403
+    },
+    {
+      "method": "GET",
+      "route": "/products",
+      "status": 403
+    },
+    {
+      "method": "GET",
+      "route": "/lightspace-native/orders/50c1fe14-8b6a-45b5-872d-101fa9a22f32/customer-copy",
+      "status": 403
+    },
+    {
+      "method": "GET",
+      "route": "/lightspace-native/orders/50c1fe14-8b6a-45b5-872d-101fa9a22f32/customer-copy",
+      "status": 403
+    },
+    {
+      "method": "GET",
+      "route": "/lightspace-native/orders/50c1fe14-8b6a-45b5-872d-101fa9a22f32/customer-copy",
+      "status": 200
+    },
+    {
+      "method": "GET",
+      "route": "/products",
+      "status": 200
+    },
+    {
+      "method": "POST",
+      "route": "/products/bulk",
+      "status": 201
+    },
+    {
+      "method": "POST",
+      "route": "/closed/orders",
+      "status": 503
+    }
+  ],
+  "fixture": {
+    "enrollmentId": "7ba7e546-ca12-4a5e-8e55-dfea30d1d0ff",
+    "quoteId": "f5d4dc8c-e632-43a5-9a12-a323ec989a96",
+    "orderId": "50c1fe14-8b6a-45b5-872d-101fa9a22f32",
+    "catalogSkus": 50,
+    "quoteLines": 10
+  },
+  "finishedAt": "2026-11-20T14:20:49.113Z",
+  "sourceFiles": {
+    "backend/src/services/privatePilot.ts": "a15f69a17aa397eafe609a51611d45a0d07f0a816b5669b7852e344552d62b78",
+    "backend/src/services/databaseService.ts": "acc8fddf66b9e5b76ffc3104e589de5317f4a7d9e52251cca8d745fefd068229",
+    "backend/src/routes/products.ts": "f30925888a5ab7108281fc53d2b2219f05a366ec2ab36d0008689c30d173f4f4",
+    "backend/src/index.ts": "54150287f6f7bed549c4658dd18d42dd16eb1b830909000c9510faaaf8f667a1",
+    "backend/src/nativePayments/service.ts": "0f3477eb66d2d37d48d9d280eaa1106f6f8eb72d163d4427902c4e88334c8aa9",
+    "backend/src/nativePayments/platformContract.ts": "9597075e03fbf58878112dce7a2a6ad2e27728db43c9f435f81556e4eafc0f46",
+    "backend/tests/private-pilot-acceptance.cjs": "dad65c30c8c66cc2154fda0276499cee8bab86c603436e45f2384ba1cc7348c6",
+    "backend/tests/private-pilot-server.cjs": "b4507a589c43f0276d516436bc5fee058ac7b3476a4491669d4fd612233b7b68"
+  }
+}

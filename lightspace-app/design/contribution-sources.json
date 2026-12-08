@@ -1,0 +1,40 @@
+{
+  "bidgrove-quote-pack.json": {
+    "sha256": "dd499b233311556939d6cd9c3de18ce1da8f993275615a29fe168bb3ca2cb9ff",
+    "source": "/Users/jamesdykstra/Documents/ChatGPT/DocuScout/bidgrove-lightspace-pilot/integrations/lightspace/quote-pack-sample.json",
+    "sourceCommit": "b2b79d6ea9da66c01e4975612e214c9d1d15f874"
+  },
+  "bidgrove-quote-pack-offer.json": {
+    "sha256": "1e723251ed179b5d80df46a7baed0741a83f180f857cf00b88f8028ff7c52d39",
+    "source": "/Users/jamesdykstra/Documents/ChatGPT/DocuScout/bidgrove-lightspace-pilot/integrations/lightspace/quote-pack-offer.json"
+  },
+  "canopy-listing.json": {
+    "sha256": "2a5922c9d7f1333e93ab676a7df17cb77674c04dd44d87966c0b94f935541249",
+    "source": "/Users/jamesdykstra/Documents/ChatGPT/Canopy Rankings/canopy-lightspace-offer/docs/lightspace/listing.json",
+    "sourceCommit": "6501c14067276fa74ae7c39f21664432fbb070c7"
+  },
+  "canopy-sample.txt": {
+    "sha256": "b38e3de1d9f249aecad02ccb512c04958326ceb1a0f4196aa3d442124550cc6b",
+    "source": "/Users/jamesdykstra/Documents/ChatGPT/Canopy Rankings/canopy-lightspace-offer/docs/lightspace/sample-amazon-pack.txt",
+    "sourceCommit": "6501c14067276fa74ae7c39f21664432fbb070c7"
+  },
+  "canopy-evidence.json": {
+    "sha256": "f186b35102b78c46bf56d4e558628314eb9164f7204776f5a554011368e4d757",
+    "source": "/Users/jamesdykstra/Documents/ChatGPT/Canopy Rankings/canopy-lightspace-offer/docs/lightspace/evidence.json",
+    "sourceCommit": "6501c14067276fa74ae7c39f21664432fbb070c7"
+  },
+  "docuscout-listing.json": {
+    "sha256": "f48a2d976c19311c127a560b05c5e42bb65a1d720c68f1feb1acb33d4acd304f",
+    "source": "/Users/jamesdykstra/Documents/ChatGPT/DocuScout/docuscout-marketplace-offer/integrations/lightspace/marketplace-offer/listing.json",
+    "runtimeSource": "aba777bf54ad7929829f9157a46cf2d126cf3386",
+    "generatorRevision": "ddd16e3be723813180e99081fa9354ffa3afdfaf",
+    "sourceCommit": "db1d436e388067e0e34c27570eae9efe16b1df52"
+  },
+  "docuscout-sample.json": {
+    "sha256": "9a5fe5eb003576ca224dd43c197f8873829277d6526fd8b1732bf3f9f81b3753",
+    "source": "/Users/jamesdykstra/Documents/ChatGPT/DocuScout/docuscout-marketplace-offer/integrations/lightspace/marketplace-offer/sample.json",
+    "runtimeSource": "aba777bf54ad7929829f9157a46cf2d126cf3386",
+    "generatorRevision": "ddd16e3be723813180e99081fa9354ffa3afdfaf",
+    "sourceCommit": "db1d436e388067e0e34c27570eae9efe16b1df52"
+  }
+}

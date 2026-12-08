@@ -1,0 +1,68 @@
+// Real hosted-demo API. Two independent anonymous visitors; no direct database writes.
+const assert=require('node:assert/strict');const fs=require('node:fs');const {randomUUID}=require('node:crypto');
+const base=process.env.LIGHTSPACE_TEST_ORIGIN||'http://127.0.0.1:4320';
+const stages=[];const pass=name=>{stages.push(name);console.log('PASS '+name);};
+function visitor(){return{cookie:'',sessionId:'',async call(route,body,expected=200,extra={}){const r=await fetch(base+'/api/lightspace'+route,{method:body?'POST':'GET',headers:{'Content-Type':'application/json',...(body?{Origin:base}:{}),...(this.cookie?{Cookie:this.cookie}:{}),...(this.sessionId?{'X-LightSpace-Session':this.sessionId}:{}),...extra},body:body?JSON.stringify(body):undefined});const raw=await r.text();let data;try{data=JSON.parse(raw);}catch{throw new Error(`Non-JSON ${r.status} ${raw.slice(0,100)}`);}assert.equal(r.status,expected,JSON.stringify(data));const cookie=r.headers.get('set-cookie');if(cookie)this.cookie=cookie.split(';')[0];if(data.sessionId)this.sessionId=data.sessionId;return{data,headers:r.headers};}};}
+const identity=r=>({propertyId:r.propertyId,quoteId:r.quote.id,versionId:r.quote.versionId,revision:r.revision,contentHash:r.quote.contentHash});
+(async()=>{
+  const a=visitor(),b=visitor();
+  await a.call('/requests',undefined,401);
+  await a.call('/session',{demo:true},403,{Origin:'https://another.example'});
+  await a.call('/session',{demo:true},403,{'X-Demo-Role':'provider'});
+  const sa=await a.call('/session',{demo:true});const sb=await b.call('/session',{demo:true});
+  assert.notEqual(sa.data.sessionId,sb.data.sessionId);assert.match(sa.headers.get('set-cookie'),/HttpOnly/i);assert.match(sa.headers.get('set-cookie'),/SameSite=Lax/i);
+  if(base.startsWith('https:')){assert.match(sa.headers.get('set-cookie'),/Secure/i);assert.ok(a.cookie.startsWith('__Host-lightspace_demo='));}
+  assert.equal((await a.call('/session',{demo:true})).data.sessionId,sa.data.sessionId);
+  await a.call('/orders',{id:'wrong-tab',propertyId:'fernwood',serviceId:'land-review',kind:'order',brief:'This stale tab must not write a new session.'},401,{'X-LightSpace-Session':sb.data.sessionId});
+  pass('Server-managed distinct sessions, cookie flags, origin and fixture-header rejection');
+  const orderId=`hosted-qa-${randomUUID()}`,requestId=`followup:${orderId}`;
+  const order={id:orderId,propertyId:'fernwood',serviceId:'land-review',kind:'order',brief:'Fictional original BirdEye brief: review water planning evidence gaps before any site decisions.'};
+  const saved=(await a.call('/orders',order)).data;
+  assert.deepEqual((await a.call('/orders',order)).data,saved);
+  await a.call('/orders',{...order,createdAt:'2020-01-01'},400);
+  await a.call(`/orders/${orderId}/project-actions`,{confirm:true},409);
+  await a.call(`/orders/${orderId}/sample-delivery`,{confirm:true});
+  await a.call(`/orders/${orderId}/project-actions`,{confirm:true});
+  assert.equal((await a.call('/orders')).data[0].brief,order.brief);
+  await b.call(`/orders/${orderId}`,undefined,404);
+  pass('Initial brief, sample delivery and project actions persist inside owner session');
+  const input={id:requestId,propertyId:'fernwood',sourceOrderId:orderId,serviceId:'water',brief:'Prepare a fictional planning package with evidence gaps and phased options.',expectedRevision:0};
+  await b.call('/requests',input,422);await a.call('/requests',{...input,propertyId:'lakehaven'},422);await a.call('/requests',{...input,total:1},400);
+  const route='/requests/'+encodeURIComponent(requestId);
+  const created=await Promise.all(Array.from({length:4},()=>a.call('/requests',input)));
+  assert.ok(created.every(r=>r.data.stage==='pending_approval'&&!r.data.quote));
+  let prepared=(await a.call(route+'/simulate-provider-review',{confirm:true})).data;
+  assert.equal(prepared.quote.total,2400);assert.equal(prepared.sourceOrder.brief,order.brief);
+  for(const field of ['costBasis','margin','metadata','PRIVATE_PROVIDER_NOTE','orgId','token_hash'])assert.ok(!JSON.stringify(prepared).includes(field));
+  await a.call(route+'/accept',{...identity(prepared),confirm:true},409);
+  await b.call(route,undefined,404);await b.call(route+'/simulate-provider-review',{confirm:true},404);await b.call(route+'/simulate-issue',{...identity(prepared),confirm:true},404);
+  await a.call(route+'/issue',identity(prepared),404);
+  await a.call(route+'/simulate-issue',{...identity(prepared),confirm:true});
+  const revised={...input,brief:input.brief+' Add a site-visit checklist.',expectedRevision:1};
+  await a.call('/requests',revised);
+  await a.call(route+'/accept',{...identity(prepared),confirm:true},409);
+  prepared=(await a.call(route+'/simulate-provider-review',{confirm:true})).data;
+  await a.call(route+'/simulate-issue',{...identity(prepared),confirm:true});
+  pass('Own-catalog original quote, private-field projection, explicit issue and stale-revision guard');
+  const accepts=await Promise.all(Array.from({length:4},()=>a.call(route+'/accept',{...identity(prepared),confirm:true})));
+  for(const response of accepts)assert.deepEqual(response.data.accepted,accepts[0].data.accepted);
+  await a.call('/requests',{...revised,brief:revised.brief+' Change accepted scope.',expectedRevision:2},409);
+  const deliveries=await Promise.all(Array.from({length:3},()=>a.call(route+'/simulate-delivery',{propertyId:'fernwood',confirm:true})));
+  for(const response of deliveries)assert.deepEqual(response.data.delivery,deliveries[0].data.delivery);
+  await a.call(route+'/review',{propertyId:'fernwood',confirm:true});
+  const completed=(await a.call(route)).data;assert.equal(completed.stage,'reviewed');assert.equal(completed.paymentStatus,'not_connected');assert.equal(completed.collectedCents,0);assert.ok(completed.delivery.content.includes(revised.brief));
+  const restored=visitor();restored.cookie=a.cookie;await restored.call('/session',{demo:true});assert.deepEqual((await restored.call(route)).data,completed);
+  pass('Immutable concurrent acceptance, one persisted sample delivery, buyer review and cookie recovery');
+  // Same external IDs are legal in a second visitor's own sandbox, never aliases for A's records.
+  await b.call('/orders',{...order,brief:'A second visitor has a different fictional project brief.'});await b.call(`/orders/${orderId}/sample-delivery`,{confirm:true});
+  await b.call('/requests',input);const ownB=(await b.call(route+'/simulate-provider-review',{confirm:true})).data;
+  assert.notEqual(ownB.quote.id,prepared.quote.id);assert.notEqual(ownB.quote.versionId,prepared.quote.versionId);
+  await b.call(route+'/accept',{...identity(prepared),confirm:true},409);
+  assert.equal((await b.call('/requests')).data.length,1);
+  pass('Same external IDs remain isolated; another visitor cannot accept or mutate the first quote');
+  const oldCookie=a.cookie;await a.call('/session/reset',{confirm:true});a.cookie=oldCookie;await a.call(route,undefined,401);
+  assert.equal((await b.call(route)).data.stage,'pending_approval');
+  await b.call('/session/reset',{confirm:true});
+  pass('Reset revokes only the owner sandbox and leaves other visitor records intact');
+  const output=process.env.LIGHTSPACE_TEST_OUTPUT||'hosted-evidence.local/api-acceptance.json';fs.writeFileSync(output,JSON.stringify({passed:true,at:new Date().toISOString(),origin:base,stages,sessionIds:[sa.data.sessionId,sb.data.sessionId],requestId,quoteId:completed.quote.id,versionId:completed.quote.versionId,resetBoth:true},null,2));
+})().catch(error=>{console.error(error);process.exitCode=1;});

@@ -1,0 +1,44 @@
+{
+  "schemaVersion": "docuscout-lightspace-offer-v1",
+  "id": "docuscout-project-record",
+  "name": "Project Scope & Delivery Record",
+  "provider": "DocuScout",
+  "category": "Project coordination",
+  "headline": "Agree the scope. Keep the delivery record.",
+  "description": "Keep a project brief, provider-priced quote, accepted version and delivery review in one traceable record.",
+  "buyer": "Property stewards and service providers who need to agree a scope and track what was delivered.",
+  "outcome": "A shared record of the issued scope, the exact version accepted, the listed deliverables and the buyer's review.",
+  "requiredInputs": [
+    "Project identity and a written brief supplied by the buyer",
+    "Provider-approved scope, catalog prices, deliverables, exclusions and validity terms",
+    "Explicit buyer acceptance of the current issued quote",
+    "Provider delivery record and the buyer's review"
+  ],
+  "deliverables": [
+    "Versioned scope and itemized quote",
+    "Snapshot of the exact issued version accepted by the buyer",
+    "Delivery checklist copied from the accepted scope",
+    "Linked delivery document and recorded buyer review",
+    "Downloadable project record with source and version trace"
+  ],
+  "exclusions": [
+    "Site inspection, engineering advice, contractor execution or consulting",
+    "Invented market prices, inferred measurements or guaranteed project outcomes",
+    "Autonomous provider commitments, scheduling or dispatch",
+    "Verification that delivered work is complete or fit for purpose",
+    "Live customer intake, native payments or seller settlement in this preview"
+  ],
+  "fulfillmentResponsibility": "DocuScout software maintains quote versions and the acceptance/delivery record. The actual service provider owns its scope, prices and delivery; the buyer owns acceptance and review. No provider is engaged by this preview.",
+  "commercialPrice": {"status":"by_proposal","label":"By proposal","amount":null,"currency":null,"basis":"Software/workflow scope, operating responsibility and commercial terms must be agreed before a real offer. No price or turnaround is committed."},
+  "referencePrice": null,
+  "samplePriceNotice": "The fictional water-planning quote in the sample is USD 2,400 of example provider work. It is not DocuScout's service fee, a current proposal or a token conversion.",
+  "status": "listing-preview",
+  "purchasable": false,
+  "realIntakeAvailable": false,
+  "payment": {"rail":"lightspace_native","infrastructure":"confirmed_unbuilt","asset":null,"network":null,"tokenAmount":null,"settlementAvailable":false,"ordersOpen":false},
+  "nextAction": {"label":"View the project record","kind":"native-fictional-sample","path":"/services/docuscout-project-record/sample"},
+  "secondaryAction": {"label":"Try the demo workflow","kind":"existing-fictional-workflow","path":"/services/land-review/sample","preservePropertyContext":true,"description":"Start with a BirdEye demo request, simulate sample delivery, then request follow-up work to prepare, revise, accept and review an original DocuScout quote."},
+  "sampleLimitations": "The sample uses the existing hosted demo's single fictional water-planning catalog item. It demonstrates original quote/version persistence and recorded workflow events, not a completed real project or arbitrary live provider onboarding.",
+  "source": {"originalRepository":"CodeStackSystems-com/docuscoutquotes","continuationRepository":"jamesdfinance-dev/docuscout","implementation":"backend/src/services/quotesService.ts with the existing isolated LightSpace demo adapter"},
+  "updatedAt": "2026-11-13"
+}

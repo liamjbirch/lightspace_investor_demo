@@ -1,0 +1,2 @@
+export const sourceSha256 = "2009025088f1c8dbf5a80cbc89702aec34218f13c36270511501136048ed1b9a";
+export const producerCommit = "791ee247656850e983b2bea5904259543c966857";

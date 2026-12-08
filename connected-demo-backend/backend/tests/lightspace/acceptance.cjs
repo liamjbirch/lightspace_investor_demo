@@ -1,0 +1,106 @@
+// Real local HTTP + original quote service + PostgreSQL. No API stubs or provider calls.
+const assert = require('node:assert/strict');
+const { randomUUID } = require('node:crypto');
+const fs = require('node:fs');
+const path = require('node:path');
+const { Pool } = require('pg');
+const state = JSON.parse(fs.readFileSync(path.resolve(__dirname,'../../../integrations/lightspace/runtime.local/state.json')));
+const db = new Pool({ connectionString: `postgresql://postgres:${state.password}@127.0.0.1:55438/${state.databaseName}` });
+const origin = 'http://127.0.0.1:4318';
+const stages = [];
+function pass(name) { stages.push(name); console.log(`PASS ${name}`); }
+async function request(route,body,role='buyer',expected=200,extra={}) {
+  const response = await fetch(origin+'/api/lightspace'+route,{method:body?'POST':'GET',headers:{'Content-Type':'application/json','X-DocuScout-Demo':'lightspace-v1','X-Demo-Role':role,...extra},body:body?JSON.stringify(body):undefined});
+  const data=await response.json(); assert.equal(response.status,expected,JSON.stringify(data)); return data;
+}
+const identity = r => ({propertyId:r.propertyId,quoteId:r.quote.id,revision:r.revision,versionId:r.quote.versionId,contentHash:r.quote.contentHash});
+async function main() {
+  assert.equal((await db.query('SELECT label FROM lightspace_demo.fixture_marker')).rows[0].label,'fictional-lightspace-v1');
+  const input={id:`test:${randomUUID()}`,propertyId:'lakehaven',sourceOrderId:`birdeye:${randomUUID()}`,serviceId:'water',brief:'Review phased water resilience planning options for the fictional Lakehaven property.',expectedRevision:0};
+  await request('/requests',{...input,total:1},'buyer',400);
+  await request('/requests',input,'provider',403);
+  await request('/requests',input,'buyer',403,{Origin:'https://untrusted.example'});
+  await request('/requests',input,'buyer',403,{'X-DocuScout-Demo':''});
+  pass('Reject buyer prices, wrong role, untrusted origin and missing demo header');
+  const creates=await Promise.all(Array.from({length:6},()=>request('/requests',input)));
+  assert.ok(creates.every(r=>r.revision===1 && !r.quote && r.stage==='pending_approval'));
+  const route=`/requests/${encodeURIComponent(input.id)}`;
+  let current=await request(route,undefined,'provider'); const first=structuredClone(current);
+  assert.equal(current.quote.total,2400); assert.equal(current.quote.lines[0].quantity,1);
+  assert.equal((await db.query("SELECT count(*) FROM quote_versions WHERE ruleset_snapshot->>'lightspaceRequestId'=$1",[input.id])).rows[0].count,'1');
+  pass('Concurrent duplicate brief creates one original persisted quote and version');
+  await request(route+'/accept',{...identity(current),confirm:true},'buyer',409);
+  await request(route+'/deliver',{propertyId:input.propertyId,confirm:true},'provider',409);
+  await request(route+'/review',{propertyId:input.propertyId,confirm:true},'buyer',409);
+  pass('Unissued quote, undelivered review and premature delivery rejected');
+  const issueBody=identity(current);
+  await request(route+'/issue',issueBody,'buyer',403);
+  await request(route+'/issue',issueBody,'provider');
+  current=await request(route);
+  const serialized=JSON.stringify(current);
+  for(const forbidden of ['costBasis','margin','profit','metadata','PRIVATE_PROVIDER_NOTE','orgId','customerEmail','configuration']) assert.ok(!serialized.includes(forbidden),forbidden);
+  pass('Server customer projection excludes private quote data');
+  const changed={...input,brief:input.brief+' Include an evidence-gap checklist.',expectedRevision:1};
+  await request('/requests',changed);
+  let revised=await request(route,undefined,'provider');
+  assert.equal(revised.revision,2); assert.notEqual(revised.quote.id,first.quote.id);
+  assert.equal((await db.query('SELECT status FROM quotes WHERE id=$1',[first.quote.id])).rows[0].status,'expired');
+  await request(route+'/accept',{...identity(first),confirm:true},'buyer',409);
+  await request('/requests',{...changed,brief:changed.brief+' More.',expectedRevision:1},'buyer',409);
+  pass('Revised scope supersedes original quote and rejects stale acceptance/edit');
+  await request(route+'/issue',identity(revised),'provider');
+  await request(route+'/accept',{...identity(revised),confirm:false},'buyer',400);
+  await request(route+'/accept',{...identity(revised),propertyId:'cedar-grove',confirm:true},'buyer',409);
+  await request(route+'/accept',{...identity(revised),contentHash:'0'.repeat(64),confirm:true},'buyer',409);
+  const accepts=await Promise.all(Array.from({length:6},()=>request(route+'/accept',{...identity(revised),confirm:true})));
+  for (const r of accepts) assert.deepEqual(r.accepted, accepts[0].accepted);
+  assert.deepEqual(accepts[0].accepted.quote,revised.quote);
+  pass('Explicit current-version acceptance is immutable and concurrent retries deduplicate');
+  await request('/requests',{...changed,brief:changed.brief+' Another edit.',expectedRevision:2},'buyer',409);
+  const deliveries=await Promise.all(Array.from({length:4},()=>request(route+'/deliver',{propertyId:input.propertyId,confirm:true},'provider')));
+  for (const r of deliveries) assert.deepEqual(r.delivery, deliveries[0].delivery);
+  assert.ok(deliveries[0].delivery.content.includes(changed.brief));
+  assert.match(deliveries[0].delivery.content,/Acquisition date, cloud cover/);
+  await request(route+'/deliver',{propertyId:input.propertyId,confirm:true},'buyer',403);
+  const reviews=await Promise.all(Array.from({length:4},()=>request(route+'/review',{propertyId:input.propertyId,confirm:true})));
+  assert.ok(reviews.every(r=>r.delivery.reviewedAt===reviews[0].delivery.reviewedAt));
+  const final=await request(route);
+  assert.equal(final.stage,'reviewed'); assert.equal(final.collectedCents,0); assert.equal(final.paymentStatus,'not_connected');
+  assert.deepEqual(final.accepted,accepts[0].accepted);
+  assert.ok((await request('/requests?propertyId=lakehaven')).some(r=>r.id===input.id));
+  pass('Sample document, buyer review and canonical reload persist with zero collected');
+  const events=(await db.query('SELECT event,count(*)::int AS count FROM lightspace_demo.events WHERE request_id=$1 GROUP BY event',[input.id])).rows;
+  assert.deepEqual(Object.fromEntries(events.map(e=>[e.event,e.count])),{quote_prepared:2,quote_issued:2,quote_accepted:1,sample_delivered:1,delivery_reviewed:1});
+  const history=(await db.query('SELECT from_status,to_status FROM quote_status_history WHERE quote_id=$1',[revised.quote.id])).rows;
+  assert.deepEqual(history.map(h=>`${h.from_status}:${h.to_status}`).sort(),['pending_approval:approved','approved:sent','sent:fulfilled'].sort());
+  pass('Original status history and marketplace audit events retained without duplicates');
+  const expiredInput={...input,id:`expired:${randomUUID()}`};
+  await request('/requests',expiredInput); const expiredRoute=`/requests/${encodeURIComponent(expiredInput.id)}`;
+  const expired=await request(expiredRoute,undefined,'provider');await request(expiredRoute+'/issue',identity(expired),'provider');
+  await db.query("UPDATE lightspace_demo.requests SET state=jsonb_set(state,'{quote,validUntil}',to_jsonb('2000-01-01T00:00:00.000Z'::text)) WHERE id=$1",[expired.id]);
+  await request(expiredRoute+'/accept',{...identity(expired),confirm:true},'buyer',409);
+  pass('Expired issued quote cannot be accepted');
+  // Demonstrate caller rollback covers original quote creation and integration state together.
+  process.env.POSTGRES_URL=`postgresql://postgres:${state.password}@127.0.0.1:55438/${state.databaseName}`;
+  process.env.LOG_STDOUT_ONLY='true';process.env.LOG_LEVEL='error';
+  const quotes=require('../../dist/services/quotesService').default;
+  const client=await db.connect(); const number=`ROLLBACK-${randomUUID()}`;
+  try {
+    await client.query('BEGIN');
+    const q=await quotes.createQuote({orgId:'a0cc3201-fdc0-4c99-bf80-a4ba27477834',customerId:'1323bb39-ea28-4b98-9b25-d709a08b11d3',customerName:'Fictional LightSpace Steward',quoteNumber:number,currency:'USD',subtotal:12.34,discountTotal:0,taxTotal:0,feesTotal:0,total:12.34,lineItems:[{name:'Rollback-only fractional fixture',quantity:0.5,unitPrice:24.68,lineDiscountTotal:0,lineTaxTotal:0,lineTotal:12.34}]},client);
+    const persisted=await quotes.getQuoteById(q.orgId,q.id,client); assert.equal(persisted.lineItems[0].quantity,0.5);assert.equal(persisted.total,12.34);
+    await client.query('ROLLBACK');
+  } finally {client.release();}
+  assert.equal((await db.query('SELECT count(*) FROM quotes WHERE quote_number=$1',[number])).rows[0].count,'0');
+  pass('Original quote service supports shared rollback and preserves fractional values');
+  const standalone=await quotes.createQuote({orgId:'a0cc3201-fdc0-4c99-bf80-a4ba27477834',customerId:'1323bb39-ea28-4b98-9b25-d709a08b11d3',customerName:'Fictional LightSpace Steward',quoteNumber:`LEGACY-${randomUUID()}`,currency:'USD',subtotal:49.5,discountTotal:0,taxTotal:0,feesTotal:0,total:49.5,lineItems:[{name:'Original caller transaction fixture',quantity:1,unitPrice:49.5,costBasis:20,lineDiscountTotal:0,lineTaxTotal:0,lineTotal:49.5}]});
+  await quotes.updateQuoteStatus(standalone.orgId,standalone.id,'sent');
+  const normal=await quotes.getQuoteById(standalone.orgId,standalone.id);
+  assert.equal(normal.status,'sent');assert.equal(normal.total,49.5);assert.equal(normal.margin,29.5);
+  assert.equal(await quotes.getQuoteById(randomUUID(),standalone.id),null);
+  pass('Existing standalone quote callers retain commit, status and organization scoping');
+  const output=path.resolve(__dirname,'../../../integrations/lightspace/runtime.local/acceptance.json');
+  fs.writeFileSync(output,JSON.stringify({passed:true,at:new Date().toISOString(),stages,requestId:input.id,quoteId:final.quote.id,versionId:final.quote.versionId,workId:final.accepted.id,paymentStatus:final.paymentStatus,events},null,2));
+  console.log(`Evidence: ${output}`);
+}
+main().catch(error=>{console.error(error);process.exitCode=1;}).finally(()=>db.end());

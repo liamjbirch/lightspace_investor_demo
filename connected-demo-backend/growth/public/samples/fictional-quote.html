@@ -1,0 +1,76 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Q-1794617637300 | Customer quote</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; color: #172033; background: #f2f4f7; font: 15px/1.55 Arial, sans-serif; }
+  main { max-width: 900px; margin: 24px auto; padding: 40px; background: white; }
+  header { display: flex; justify-content: space-between; gap: 24px; border-bottom: 2px solid #172033; padding-bottom: 24px; }
+  h1 { font-size: 32px; line-height: 1.2; margin: 4px 0 10px; }
+  h2 { margin: 0 0 8px; font-size: 18px; }
+  p { margin: 4px 0; }
+  .eyebrow, .sku, footer { color: #596479; font-size: 12px; }
+  .eyebrow { text-transform: uppercase; letter-spacing: .08em; }
+  .identity { text-align: right; max-width: 55%; }
+  .identity strong, .customer, .item, .terms { overflow-wrap: anywhere; }
+  .status { display: inline-block; padding: 4px 10px; margin-top: 8px; background: #eef2f8; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 12px; }
+  .customer { margin: 28px 0; }
+  .warning { border-left: 3px solid #a16207; padding: 12px 16px; background: #fff8e7; margin: 20px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th { font-size: 12px; color: #596479; background: #f4f6f9; }
+  th, td { text-align: right; padding: 12px 10px; border-bottom: 1px solid #dce2ea; vertical-align: top; }
+  th:first-child, td:first-child { text-align: left; width: 42%; }
+  .sku { display: block; margin-top: 3px; }
+  tbody tr { break-inside: avoid; }
+  .totals { width: 320px; max-width: 100%; margin: 24px 0 24px auto; break-inside: avoid; }
+  .totals div { display: flex; justify-content: space-between; gap: 16px; padding: 6px 0; }
+  dd { margin: 0; text-align: right; }
+  .total { font-size: 22px; font-weight: bold; border-top: 2px solid #172033; margin-top: 8px; padding-top: 14px !important; }
+  .terms { border-top: 1px solid #dce2ea; padding-top: 20px; white-space: pre-wrap; }
+  footer { margin-top: 32px; padding-top: 16px; border-top: 1px solid #dce2ea; }
+  @media screen and (max-width: 600px) {
+    main { padding: 24px 18px; margin: 0; }
+    header { flex-direction: column; gap: 12px; }
+    .identity { text-align: left; max-width: 100%; }
+    table, tbody, tr, td { display: block; width: 100%; }
+    thead { display: none; }
+    tr { padding: 14px 0; border-bottom: 1px solid #dce2ea; }
+    td { display: flex; justify-content: space-between; gap: 12px; border: 0; padding: 4px 0; }
+    td::before { content: attr(data-label); color: #596479; text-align: left; }
+    td:first-child { display: block; width: 100%; padding-bottom: 10px; }
+    td:first-child::before { content: none; }
+    .totals { width: 100%; }
+  }
+  @page { size: auto; margin: 16mm; }
+  @media print {
+    body { background: white; font-size: 11pt; }
+    main { margin: 0; padding: 0; max-width: none; }
+    thead { display: table-header-group; }
+    h2 { break-after: avoid; }
+  }
+</style></head><body><main>
+  <header><div><p class="eyebrow">Customer copy</p><h1>Quote</h1><p class="status">Approved internally</p></div>
+    <div class="identity"><strong>Q-1794617637300</strong><p>Created Nov 13, 2026</p><p>Currency: USD</p>
+    </div></header>
+  
+  <section class="customer"><p class="eyebrow">Prepared for</p><h2>Fictional Orchard Buyer</h2>
+    <p>fictional-buyer@example.invalid</p></section>
+  <table aria-label="Quoted items"><thead><tr><th scope="col">Item</th><th scope="col">Quantity</th><th scope="col">Unit price</th>
+    <th scope="col">Line total</th></tr></thead><tbody><tr>
+    <td class="item"><strong>Fictional Irrigation Kit</strong><span class="sku">SHOWCASE-001</span></td>
+    <td data-label="Quantity">2</td>
+    <td data-label="Unit price">$125.00</td>
+    
+    <td data-label="Line total">$250.00</td>
+  </tr><tr>
+    <td class="item"><strong>Fictional Sensor</strong><span class="sku">SHOWCASE-002</span></td>
+    <td data-label="Quantity">3</td>
+    <td data-label="Unit price">$49.50</td>
+    
+    <td data-label="Line total">$148.50</td>
+  </tr></tbody></table>
+  <dl class="totals"><div><dt>Subtotal</dt><dd>$398.50</dd></div><div><dt>Discount</dt><dd>$0.00</dd></div><div><dt>Tax</dt><dd>$0.00</dd></div><div><dt>Fees</dt><dd>$0.00</dd></div><div class="total"><dt>Total</dt><dd>$398.50</dd></div></dl>
+  
+  <footer>Prepared with DocuScout</footer>
+</main></body></html>

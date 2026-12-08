@@ -1,0 +1,1592 @@
+{
+  "cedar-grove": {
+    "version": "pipesxyz-property-passport-v1",
+    "mode": "fictional-sample",
+    "createdAt": "2026-11-13T00:46:55.035Z",
+    "serviceId": "pipesxyz-property-passport",
+    "property": {
+      "id": "cedar-grove",
+      "name": "Cedar Grove Sanctuary",
+      "location": "Nicoya, Costa Rica",
+      "acres": 124,
+      "focus": "Water resilience",
+      "provenance": "fictional-sample",
+      "geometry": null
+    },
+    "purpose": {
+      "id": "stewardship",
+      "label": "Regeneration"
+    },
+    "disclosure": "Fictional demonstration. Checks validate the supplied CSV structure and rules, not real-world accuracy. No account connection, underwriting, warehouse delivery, payment or customer acceptance is evidenced.",
+    "sources": [
+      {
+        "id": "land",
+        "name": "Land & habitat",
+        "source": "Illustrative land register",
+        "provenance": "fictional-sample",
+        "inputSha256": "fded1ab5a4872b08ee45f85677732f90452c7515721a0c3bd75e3ff3c1ba81b3",
+        "inputCsv": "zone_id,cover,area_acres,observed_on\ncedar-grove-A,Habitat,74,2026-11-01\ncedar-grove-B,Cultivation,37,2026-11-01\ncedar-grove-C,Built and access,13,2026-11-01",
+        "rules": [
+          {
+            "column": "zone_id",
+            "type": "text",
+            "required": true,
+            "unique": true
+          },
+          {
+            "column": "cover",
+            "type": "text",
+            "required": true,
+            "unique": false
+          },
+          {
+            "column": "area_acres",
+            "type": "number",
+            "required": true,
+            "unique": false
+          },
+          {
+            "column": "observed_on",
+            "type": "date",
+            "required": true,
+            "unique": false
+          }
+        ],
+        "checks": {
+          "total": 3,
+          "passing": 3,
+          "rejected": 0,
+          "issues": []
+        },
+        "headers": [
+          "zone_id",
+          "cover",
+          "area_acres",
+          "observed_on"
+        ],
+        "passingRows": [
+          [
+            "cedar-grove-A",
+            "Habitat",
+            "74",
+            "2026-11-01"
+          ],
+          [
+            "cedar-grove-B",
+            "Cultivation",
+            "37",
+            "2026-11-01"
+          ],
+          [
+            "cedar-grove-C",
+            "Built and access",
+            "13",
+            "2026-11-01"
+          ]
+        ],
+        "rejectedRows": []
+      },
+      {
+        "id": "operations",
+        "name": "Project economics",
+        "source": "Illustrative project ledger · USD",
+        "provenance": "fictional-sample",
+        "inputSha256": "943e3606e05f2a17996b2727e0970791d1ce87403af74008bb2019f8ee22b6a8",
+        "inputCsv": "record_id,activity,amount_usd,recorded_on\ncedar-grove-001,Water baseline,850,2026-11-01\ncedar-grove-002,Habitat survey,1200,2026-11-02\ncedar-grove-003,Field equipment,pending,2026-11-03",
+        "rules": [
+          {
+            "column": "record_id",
+            "type": "text",
+            "required": true,
+            "unique": true
+          },
+          {
+            "column": "activity",
+            "type": "text",
+            "required": true,
+            "unique": false
+          },
+          {
+            "column": "amount_usd",
+            "type": "number",
+            "required": true,
+            "unique": false
+          },
+          {
+            "column": "recorded_on",
+            "type": "date",
+            "required": true,
+            "unique": false
+          }
+        ],
+        "checks": {
+          "total": 3,
+          "passing": 2,
+          "rejected": 1,
+          "issues": [
+            {
+              "row": 4,
+              "column": "amount_usd",
+              "reason": "Expected a valid number."
+            }
+          ]
+        },
+        "headers": [
+          "record_id",
+          "activity",
+          "amount_usd",
+          "recorded_on"
+        ],
+        "passingRows": [
+          [
+            "cedar-grove-001",
+            "Water baseline",
+            "850",
+            "2026-11-01"
+          ],
+          [
+            "cedar-grove-002",
+            "Habitat survey",
+            "1200",
+            "2026-11-02"
+          ]
+        ],
+        "rejectedRows": [
+          [
+            "cedar-grove-003",
+            "Field equipment",
+            "pending",
+            "2026-11-03"
+          ]
+        ]
+      },
+      {
+        "id": "water",
+        "name": "Water observations",
+        "source": "Illustrative field log",
+        "provenance": "fictional-sample",
+        "inputSha256": "4bfc0a841375d0f5878416a5aeee454ddc2ef6fd575e94f9be3e57dd8c852d7a",
+        "inputCsv": "observation_id,zone,soil_moisture_percent,observed_on\ncedar-grove-W1,Habitat,32,2026-11-01\ncedar-grove-W2,Cultivation,24,2026-11-01",
+        "rules": [
+          {
+            "column": "observation_id",
+            "type": "text",
+            "required": true,
+            "unique": true
+          },
+          {
+            "column": "zone",
+            "type": "text",
+            "required": true,
+            "unique": false
+          },
+          {
+            "column": "soil_moisture_percent",
+            "type": "number",
+            "required": true,
+            "unique": false
+          },
+          {
+            "column": "observed_on",
+            "type": "date",
+            "required": true,
+            "unique": false
+          }
+        ],
+        "checks": {
+          "total": 2,
+          "passing": 2,
+          "rejected": 0,
+          "issues": []
+        },
+        "headers": [
+          "observation_id",
+          "zone",
+          "soil_moisture_percent",
+          "observed_on"
+        ],
+        "passingRows": [
+          [
+            "cedar-grove-W1",
+            "Habitat",
+            "32",
+            "2026-11-01"
+          ],
+          [
+            "cedar-grove-W2",
+            "Cultivation",
+            "24",
+            "2026-11-01"
+          ]
+        ],
+        "rejectedRows": []
+      }
+    ],
+    "excludedSources": [],
+    "futureConnections": [
+      {
+        "id": "bank",
+        "name": "Financial accounts",
+        "analogy": "Plaid-style linking",
+        "status": "Not connected",
+        "requirement": "Owner authorization, provider access and account reconciliation."
+      },
+      {
+        "id": "risk",
+        "name": "Insurance evidence",
+        "analogy": "A review-ready evidence exchange",
+        "status": "Not connected",
+        "requirement": "Licensed partner, agreed evidence requirements and permitted data use."
+      },
+      {
+        "id": "satellite",
+        "name": "Connectivity & devices",
+        "analogy": "Starlink and field telemetry",
+        "status": "Not connected",
+        "requirement": "Serviceability checks and an authorized, supported telemetry source."
+      },
+      {
+        "id": "provenance",
+        "name": "Portable provenance",
+        "analogy": "Optional cryptographic receipts",
+        "status": "Not connected",
+        "requirement": "Owner-controlled identity and signed attestations. No token, title transfer or carbon credit is created."
+      }
+    ],
+    "nextActions": [
+      "Correct rejected source records and rerun checks before relying on the complete dataset.",
+      "Confirm the boundary and ask a local specialist to verify the water observations.",
+      "Agree source ownership, access, scope and acceptance criteria before any live integration."
+    ],
+    "receipt": {
+      "algorithm": "SHA-256",
+      "payloadSha256": "37179a441fc19ecdd7c7f5c25b8b8c73152670b4335f308de5398f95f491ae1c",
+      "verification": "Hash JSON.stringify of this object with the receipt field removed. This integrity checksum is not a signature, ownership proof or blockchain transaction."
+    }
+  },
+  "alpine-commons": {
+    "version": "pipesxyz-property-passport-v1",
+    "mode": "fictional-sample",
+    "createdAt": "2026-11-13T00:46:55.035Z",
+    "serviceId": "pipesxyz-property-passport",
+    "property": {
+      "id": "alpine-commons",
+      "name": "Alpine Commons",
+      "location": "Tyrol, Austria",
+      "acres": 68,
+      "focus": "Clean energy",
+      "provenance": "fictional-sample",
+      "geometry": null
+    },
+    "purpose": {
+      "id": "stewardship",
+      "label": "Regeneration"
+    },
+    "disclosure": "Fictional demonstration. Checks validate the supplied CSV structure and rules, not real-world accuracy. No account connection, underwriting, warehouse delivery, payment or customer acceptance is evidenced.",
+    "sources": [
+      {
+        "id": "land",
+        "name": "Land & habitat",
+        "source": "Illustrative land register",
+        "provenance": "fictional-sample",
+        "inputSha256": "afec78c7c715c3caf418729f10e8934ece0810cf3d81820a63baccb36a782602",
+        "inputCsv": "zone_id,cover,area_acres,observed_on\nalpine-commons-A,Habitat,41,2026-11-01\nalpine-commons-B,Cultivation,20,2026-11-01\nalpine-commons-C,Built and access,7,2026-11-01",
+        "rules": [
+          {
+            "column": "zone_id",
+            "type": "text",
+            "required": true,
+            "unique": true
+          },
+          {
+            "column": "cover",
+            "type": "text",
+            "required": true,
+            "unique": false
+          },
+          {
+            "column": "area_acres",
+            "type": "number",
+            "required": true,
+            "unique": false
+          },
+          {
+            "column": "observed_on",
+            "type": "date",
+            "required": true,
+            "unique": false
+          }
+        ],
+        "checks": {
+          "total": 3,
+          "passing": 3,
+          "rejected": 0,
+          "issues": []
+        },
+        "headers": [
+          "zone_id",
+          "cover",
+          "area_acres",
+          "observed_on"
+        ],
+        "passingRows": [
+          [
+            "alpine-commons-A",
+            "Habitat",
+            "41",
+            "2026-11-01"
+          ],
+          [
+            "alpine-commons-B",
+            "Cultivation",
+            "20",
+            "2026-11-01"
+          ],
+          [
+            "alpine-commons-C",
+            "Built and access",
+            "7",
+            "2026-11-01"
+          ]
+        ],
+        "rejectedRows": []
+      },
+      {
+        "id": "operations",
+        "name": "Project economics",
+        "source": "Illustrative project ledger · USD",
+        "provenance": "fictional-sample",
+        "inputSha256": "37e03a6b06e99e9bb620f6b9d5c44c1a726f8a0432ecedede596a99c580b5dca",
+        "inputCsv": "record_id,activity,amount_usd,recorded_on\nalpine-commons-001,Water baseline,850,2026-11-01\nalpine-commons-002,Habitat survey,1200,2026-11-02\nalpine-commons-003,Field equipment,pending,2026-11-03",
+        "rules": [
+          {
+            "column": "record_id",
+            "type": "text",
+            "required": true,
+            "unique": true
+          },
+          {
+            "column": "activity",
+            "type": "text",
+            "required": true,
+            "unique": false
+          },
+          {
+            "column": "amount_usd",
+            "type": "number",
+            "required": true,
+            "unique": false
+          },
+          {
+            "column": "recorded_on",
+            "type": "date",
+            "required": true,
+            "unique": false
+          }
+        ],
+        "checks": {
+          "total": 3,
+          "passing": 2,
+          "rejected": 1,
+          "issues": [
+            {
+              "row": 4,
+              "column": "amount_usd",
+              "reason": "Expected a valid number."
+            }
+          ]
+        },
+        "headers": [
+          "record_id",
+          "activity",
+          "amount_usd",
+          "recorded_on"
+        ],
+        "passingRows": [
+          [
+            "alpine-commons-001",
+            "Water baseline",
+            "850",
+            "2026-11-01"
+          ],
+          [
+            "alpine-commons-002",
+            "Habitat survey",
+            "1200",
+            "2026-11-02"
+          ]
+        ],
+        "rejectedRows": [
+          [
+            "alpine-commons-003",
+            "Field equipment",
+            "pending",
+            "2026-11-03"
+          ]
+        ]
+      },
+      {
+        "id": "water",
+        "name": "Water observations",
+        "source": "Illustrative field log",
+        "provenance": "fictional-sample",
+        "inputSha256": "8e4b2432db86830e9d6967e562705a218008545980523cfd96a34d0ed55e7ef6",
+        "inputCsv": "observation_id,zone,soil_moisture_percent,observed_on\nalpine-commons-W1,Habitat,32,2026-11-01\nalpine-commons-W2,Cultivation,24,2026-11-01",
+        "rules": [
+          {
+            "column": "observation_id",
+            "type": "text",
+            "required": true,
+            "unique": true
+          },
+          {
+            "column": "zone",
+            "type": "text",
+            "required": true,
+            "unique": false
+          },
+          {
+            "column": "soil_moisture_percent",
+            "type": "number",
+            "required": true,
+            "unique": false
+          },
+          {
+            "column": "observed_on",
+            "type": "date",
+            "required": true,
+            "unique": false
+          }
+        ],
+        "checks": {
+          "total": 2,
+          "passing": 2,
+          "rejected": 0,
+          "issues": []
+        },
+        "headers": [
+          "observation_id",
+          "zone",
+          "soil_moisture_percent",
+          "observed_on"
+        ],
+        "passingRows": [
+          [
+            "alpine-commons-W1",
+            "Habitat",
+            "32",
+            "2026-11-01"
+          ],
+          [
+            "alpine-commons-W2",
+            "Cultivation",
+            "24",
+            "2026-11-01"
+          ]
+        ],
+        "rejectedRows": []
+      }
+    ],
+    "excludedSources": [],
+    "futureConnections": [
+      {
+        "id": "bank",
+        "name": "Financial accounts",
+        "analogy": "Plaid-style linking",
+        "status": "Not connected",
+        "requirement": "Owner authorization, provider access and account reconciliation."
+      },
+      {
+        "id": "risk",
+        "name": "Insurance evidence",
+        "analogy": "A review-ready evidence exchange",
+        "status": "Not connected",
+        "requirement": "Licensed partner, agreed evidence requirements and permitted data use."
+      },
+      {
+        "id": "satellite",
+        "name": "Connectivity & devices",
+        "analogy": "Starlink and field telemetry",
+        "status": "Not connected",
+        "requirement": "Serviceability checks and an authorized, supported telemetry source."
+      },
+      {
+        "id": "provenance",
+        "name": "Portable provenance",
+        "analogy": "Optional cryptographic receipts",
+        "status": "Not connected",
+        "requirement": "Owner-controlled identity and signed attestations. No token, title transfer or carbon credit is created."
+      }
+    ],
+    "nextActions": [
+      "Correct rejected source records and rerun checks before relying on the complete dataset.",
+      "Confirm the boundary and ask a local specialist to verify the water observations.",
+      "Agree source ownership, access, scope and acceptance criteria before any live integration."
+    ],
+    "receipt": {
+      "algorithm": "SHA-256",
+      "payloadSha256": "7f17d250e3029fdb117a2ed04da0567abd89d543ba8e97d8e52b69a40c726c1d",
+      "verification": "Hash JSON.stringify of this object with the receipt field removed. This integrity checksum is not a signature, ownership proof or blockchain transaction."
+    }
+  },
+  "fernwood": {
+    "version": "pipesxyz-property-passport-v1",
+    "mode": "fictional-sample",
+    "createdAt": "2026-11-13T00:46:55.035Z",
+    "serviceId": "pipesxyz-property-passport",
+    "property": {
+      "id": "fernwood",
+      "name": "Fernwood Regenerative Farm",
+      "location": "Hudson Valley, New York",
+      "acres": 210,
+      "focus": "Biodiversity",
+      "provenance": "fictional-sample",
+      "geometry": null
+    },
+    "purpose": {
+      "id": "stewardship",
+      "label": "Regeneration"
+    },
+    "disclosure": "Fictional demonstration. Checks validate the supplied CSV structure and rules, not real-world accuracy. No account connection, underwriting, warehouse delivery, payment or customer acceptance is evidenced.",
+    "sources": [
+      {
+        "id": "land",
+        "name": "Land & habitat",
+        "source": "Illustrative land register",
+        "provenance": "fictional-sample",
+        "inputSha256": "d9cbdeb0f4fe58a0143cfc0ccf96cbb5897ab8254574651026d35f2965165761",
+        "inputCsv": "zone_id,cover,area_acres,observed_on\nfernwood-A,Habitat,126,2026-11-01\nfernwood-B,Cultivation,63,2026-11-01\nfernwood-C,Built and access,21,2026-11-01",
+        "rules": [
+          {
+            "column": "zone_id",
+            "type": "text",
+            "required": true,
+            "unique": true
+          },
+          {
+            "column": "cover",
+            "type": "text",
+            "required": true,
+            "unique": false
+          },
+          {
+            "column": "area_acres",
+            "type": "number",
+            "required": true,
+            "unique": false
+          },
+          {
+            "column": "observed_on",
+            "type": "date",
+            "required": true,
+            "unique": false
+          }
+        ],
+        "checks": {
+          "total": 3,
+          "passing": 3,
+          "rejected": 0,
+          "issues": []
+        },
+        "headers": [
+          "zone_id",
+          "cover",
+          "area_acres",
+          "observed_on"
+        ],
+        "passingRows": [
+          [
+            "fernwood-A",
+            "Habitat",
+            "126",
+            "2026-11-01"
+          ],
+          [
+            "fernwood-B",
+            "Cultivation",
+            "63",
+            "2026-11-01"
+          ],
+          [
+            "fernwood-C",
+            "Built and access",
+            "21",
+            "2026-11-01"
+          ]
+        ],
+        "rejectedRows": []
+      },
+      {
+        "id": "operations",
+        "name": "Project economics",
+        "source": "Illustrative project ledger · USD",
+        "provenance": "fictional-sample",
+        "inputSha256": "510cae8ed0ad3ef4b67956f69aaaa3ca08a2f492b786daba297d76c9b6fff908",
+        "inputCsv": "record_id,activity,amount_usd,recorded_on\nfernwood-001,Water baseline,850,2026-11-01\nfernwood-002,Habitat survey,1200,2026-11-02\nfernwood-003,Field equipment,pending,2026-11-03",
+        "rules": [
+          {
+            "column": "record_id",
+            "type": "text",
+            "required": true,
+            "unique": true
+          },
+          {
+            "column": "activity",
+            "type": "text",
+            "required": true,
+            "unique": false
+          },
+          {
+            "column": "amount_usd",
+            "type": "number",
+            "required": true,
+            "unique": false
+          },
+          {
+            "column": "recorded_on",
+            "type": "date",
+            "required": true,
+            "unique": false
+          }
+        ],
+        "checks": {
+          "total": 3,
+          "passing": 2,
+          "rejected": 1,
+          "issues": [
+            {
+              "row": 4,
+              "column": "amount_usd",
+              "reason": "Expected a valid number."
+            }
+          ]
+        },
+        "headers": [
+          "record_id",
+          "activity",
+          "amount_usd",
+          "recorded_on"
+        ],
+        "passingRows": [
+          [
+            "fernwood-001",
+            "Water baseline",
+            "850",
+            "2026-11-01"
+          ],
+          [
+            "fernwood-002",
+            "Habitat survey",
+            "1200",
+            "2026-11-02"
+          ]
+        ],
+        "rejectedRows": [
+          [
+            "fernwood-003",
+            "Field equipment",
+            "pending",
+            "2026-11-03"
+          ]
+        ]
+      },
+      {
+        "id": "water",
+        "name": "Water observations",
+        "source": "Illustrative field log",
+        "provenance": "fictional-sample",
+        "inputSha256": "7db8239f190d81a0474e939702397726e0ff233e7d9b93b7ea15e0b90b8f79a1",
+        "inputCsv": "observation_id,zone,soil_moisture_percent,observed_on\nfernwood-W1,Habitat,32,2026-11-01\nfernwood-W2,Cultivation,24,2026-11-01",
+        "rules": [
+          {
+            "column": "observation_id",
+            "type": "text",
+            "required": true,
+            "unique": true
+          },
+          {
+            "column": "zone",
+            "type": "text",
+            "required": true,
+            "unique": false
+          },
+          {
+            "column": "soil_moisture_percent",
+            "type": "number",
+            "required": true,
+            "unique": false
+          },
+          {
+            "column": "observed_on",
+            "type": "date",
+            "required": true,
+            "unique": false
+          }
+        ],
+        "checks": {
+          "total": 2,
+          "passing": 2,
+          "rejected": 0,
+          "issues": []
+        },
+        "headers": [
+          "observation_id",
+          "zone",
+          "soil_moisture_percent",
+          "observed_on"
+        ],
+        "passingRows": [
+          [
+            "fernwood-W1",
+            "Habitat",
+            "32",
+            "2026-11-01"
+          ],
+          [
+            "fernwood-W2",
+            "Cultivation",
+            "24",
+            "2026-11-01"
+          ]
+        ],
+        "rejectedRows": []
+      }
+    ],
+    "excludedSources": [],
+    "futureConnections": [
+      {
+        "id": "bank",
+        "name": "Financial accounts",
+        "analogy": "Plaid-style linking",
+        "status": "Not connected",
+        "requirement": "Owner authorization, provider access and account reconciliation."
+      },
+      {
+        "id": "risk",
+        "name": "Insurance evidence",
+        "analogy": "A review-ready evidence exchange",
+        "status": "Not connected",
+        "requirement": "Licensed partner, agreed evidence requirements and permitted data use."
+      },
+      {
+        "id": "satellite",
+        "name": "Connectivity & devices",
+        "analogy": "Starlink and field telemetry",
+        "status": "Not connected",
+        "requirement": "Serviceability checks and an authorized, supported telemetry source."
+      },
+      {
+        "id": "provenance",
+        "name": "Portable provenance",
+        "analogy": "Optional cryptographic receipts",
+        "status": "Not connected",
+        "requirement": "Owner-controlled identity and signed attestations. No token, title transfer or carbon credit is created."
+      }
+    ],
+    "nextActions": [
+      "Correct rejected source records and rerun checks before relying on the complete dataset.",
+      "Confirm the boundary and ask a local specialist to verify the water observations.",
+      "Agree source ownership, access, scope and acceptance criteria before any live integration."
+    ],
+    "receipt": {
+      "algorithm": "SHA-256",
+      "payloadSha256": "884236972c3fb565aa12d48d4f8addaa0bfc1561d6b0ddb3ddc5d86b8e5bd64c",
+      "verification": "Hash JSON.stringify of this object with the receipt field removed. This integrity checksum is not a signature, ownership proof or blockchain transaction."
+    }
+  },
+  "moss-house": {
+    "version": "pipesxyz-property-passport-v1",
+    "mode": "fictional-sample",
+    "createdAt": "2026-11-13T00:46:55.035Z",
+    "serviceId": "pipesxyz-property-passport",
+    "property": {
+      "id": "moss-house",
+      "name": "Moss House Retreat",
+      "location": "Asheville, North Carolina",
+      "acres": 42,
+      "focus": "Healthy buildings",
+      "provenance": "fictional-sample",
+      "geometry": null
+    },
+    "purpose": {
+      "id": "stewardship",
+      "label": "Regeneration"
+    },
+    "disclosure": "Fictional demonstration. Checks validate the supplied CSV structure and rules, not real-world accuracy. No account connection, underwriting, warehouse delivery, payment or customer acceptance is evidenced.",
+    "sources": [
+      {
+        "id": "land",
+        "name": "Land & habitat",
+        "source": "Illustrative land register",
+        "provenance": "fictional-sample",
+        "inputSha256": "11b5710b2cc15be7215dd6d7bbb5d186452121809efa939780d63c6742bfb710",
+        "inputCsv": "zone_id,cover,area_acres,observed_on\nmoss-house-A,Habitat,25,2026-11-01\nmoss-house-B,Cultivation,13,2026-11-01\nmoss-house-C,Built and access,4,2026-11-01",
+        "rules": [
+          {
+            "column": "zone_id",
+            "type": "text",
+            "required": true,
+            "unique": true
+          },
+          {
+            "column": "cover",
+            "type": "text",
+            "required": true,
+            "unique": false
+          },
+          {
+            "column": "area_acres",
+            "type": "number",
+            "required": true,
+            "unique": false
+          },
+          {
+            "column": "observed_on",
+            "type": "date",
+            "required": true,
+            "unique": false
+          }
+        ],
+        "checks": {
+          "total": 3,
+          "passing": 3,
+          "rejected": 0,
+          "issues": []
+        },
+        "headers": [
+          "zone_id",
+          "cover",
+          "area_acres",
+          "observed_on"
+        ],
+        "passingRows": [
+          [
+            "moss-house-A",
+            "Habitat",
+            "25",
+            "2026-11-01"
+          ],
+          [
+            "moss-house-B",
+            "Cultivation",
+            "13",
+            "2026-11-01"
+          ],
+          [
+            "moss-house-C",
+            "Built and access",
+            "4",
+            "2026-11-01"
+          ]
+        ],
+        "rejectedRows": []
+      },
+      {
+        "id": "operations",
+        "name": "Project economics",
+        "source": "Illustrative project ledger · USD",
+        "provenance": "fictional-sample",
+        "inputSha256": "d9eedcff1567de423a8e5601d3d61a188e65293748b1858f895cde54281ae20a",
+        "inputCsv": "record_id,activity,amount_usd,recorded_on\nmoss-house-001,Water baseline,850,2026-11-01\nmoss-house-002,Habitat survey,1200,2026-11-02\nmoss-house-003,Field equipment,pending,2026-11-03",
+        "rules": [
+          {
+            "column": "record_id",
+            "type": "text",
+            "required": true,
+            "unique": true
+          },
+          {
+            "column": "activity",
+            "type": "text",
+            "required": true,
+            "unique": false
+          },
+          {
+            "column": "amount_usd",
+            "type": "number",
+            "required": true,
+            "unique": false
+          },
+          {
+            "column": "recorded_on",
+            "type": "date",
+            "required": true,
+            "unique": false
+          }
+        ],
+        "checks": {
+          "total": 3,
+          "passing": 2,
+          "rejected": 1,
+          "issues": [
+            {
+              "row": 4,
+              "column": "amount_usd",
+              "reason": "Expected a valid number."
+            }
+          ]
+        },
+        "headers": [
+          "record_id",
+          "activity",
+          "amount_usd",
+          "recorded_on"
+        ],
+        "passingRows": [
+          [
+            "moss-house-001",
+            "Water baseline",
+            "850",
+            "2026-11-01"
+          ],
+          [
+            "moss-house-002",
+            "Habitat survey",
+            "1200",
+            "2026-11-02"
+          ]
+        ],
+        "rejectedRows": [
+          [
+            "moss-house-003",
+            "Field equipment",
+            "pending",
+            "2026-11-03"
+          ]
+        ]
+      },
+      {
+        "id": "water",
+        "name": "Water observations",
+        "source": "Illustrative field log",
+        "provenance": "fictional-sample",
+        "inputSha256": "33e7404c0d3cf636d56e3907bc2a0a136ec5895cf45533fa569fa85d06dc1f98",
+        "inputCsv": "observation_id,zone,soil_moisture_percent,observed_on\nmoss-house-W1,Habitat,32,2026-11-01\nmoss-house-W2,Cultivation,24,2026-11-01",
+        "rules": [
+          {
+            "column": "observation_id",
+            "type": "text",
+            "required": true,
+            "unique": true
+          },
+          {
+            "column": "zone",
+            "type": "text",
+            "required": true,
+            "unique": false
+          },
+          {
+            "column": "soil_moisture_percent",
+            "type": "number",
+            "required": true,
+            "unique": false
+          },
+          {
+            "column": "observed_on",
+            "type": "date",
+            "required": true,
+            "unique": false
+          }
+        ],
+        "checks": {
+          "total": 2,
+          "passing": 2,
+          "rejected": 0,
+          "issues": []
+        },
+        "headers": [
+          "observation_id",
+          "zone",
+          "soil_moisture_percent",
+          "observed_on"
+        ],
+        "passingRows": [
+          [
+            "moss-house-W1",
+            "Habitat",
+            "32",
+            "2026-11-01"
+          ],
+          [
+            "moss-house-W2",
+            "Cultivation",
+            "24",
+            "2026-11-01"
+          ]
+        ],
+        "rejectedRows": []
+      }
+    ],
+    "excludedSources": [],
+    "futureConnections": [
+      {
+        "id": "bank",
+        "name": "Financial accounts",
+        "analogy": "Plaid-style linking",
+        "status": "Not connected",
+        "requirement": "Owner authorization, provider access and account reconciliation."
+      },
+      {
+        "id": "risk",
+        "name": "Insurance evidence",
+        "analogy": "A review-ready evidence exchange",
+        "status": "Not connected",
+        "requirement": "Licensed partner, agreed evidence requirements and permitted data use."
+      },
+      {
+        "id": "satellite",
+        "name": "Connectivity & devices",
+        "analogy": "Starlink and field telemetry",
+        "status": "Not connected",
+        "requirement": "Serviceability checks and an authorized, supported telemetry source."
+      },
+      {
+        "id": "provenance",
+        "name": "Portable provenance",
+        "analogy": "Optional cryptographic receipts",
+        "status": "Not connected",
+        "requirement": "Owner-controlled identity and signed attestations. No token, title transfer or carbon credit is created."
+      }
+    ],
+    "nextActions": [
+      "Correct rejected source records and rerun checks before relying on the complete dataset.",
+      "Confirm the boundary and ask a local specialist to verify the water observations.",
+      "Agree source ownership, access, scope and acceptance criteria before any live integration."
+    ],
+    "receipt": {
+      "algorithm": "SHA-256",
+      "payloadSha256": "08ef586172ca3ecf27e15ad842d7d15b09b39215c58c42ebe2cb8085673f41ad",
+      "verification": "Hash JSON.stringify of this object with the receipt field removed. This integrity checksum is not a signature, ownership proof or blockchain transaction."
+    }
+  },
+  "rio-verde": {
+    "version": "pipesxyz-property-passport-v1",
+    "mode": "fictional-sample",
+    "createdAt": "2026-11-13T00:46:55.035Z",
+    "serviceId": "pipesxyz-property-passport",
+    "property": {
+      "id": "rio-verde",
+      "name": "Río Verde Living Landscape",
+      "location": "Osa, Costa Rica",
+      "acres": 340,
+      "focus": "Conservation",
+      "provenance": "fictional-sample",
+      "geometry": null
+    },
+    "purpose": {
+      "id": "stewardship",
+      "label": "Regeneration"
+    },
+    "disclosure": "Fictional demonstration. Checks validate the supplied CSV structure and rules, not real-world accuracy. No account connection, underwriting, warehouse delivery, payment or customer acceptance is evidenced.",
+    "sources": [
+      {
+        "id": "land",
+        "name": "Land & habitat",
+        "source": "Illustrative land register",
+        "provenance": "fictional-sample",
+        "inputSha256": "a133992d557f805668e3506858ee920bdb195882f92116cb6df1277f6a062713",
+        "inputCsv": "zone_id,cover,area_acres,observed_on\nrio-verde-A,Habitat,204,2026-11-01\nrio-verde-B,Cultivation,102,2026-11-01\nrio-verde-C,Built and access,34,2026-11-01",
+        "rules": [
+          {
+            "column": "zone_id",
+            "type": "text",
+            "required": true,
+            "unique": true
+          },
+          {
+            "column": "cover",
+            "type": "text",
+            "required": true,
+            "unique": false
+          },
+          {
+            "column": "area_acres",
+            "type": "number",
+            "required": true,
+            "unique": false
+          },
+          {
+            "column": "observed_on",
+            "type": "date",
+            "required": true,
+            "unique": false
+          }
+        ],
+        "checks": {
+          "total": 3,
+          "passing": 3,
+          "rejected": 0,
+          "issues": []
+        },
+        "headers": [
+          "zone_id",
+          "cover",
+          "area_acres",
+          "observed_on"
+        ],
+        "passingRows": [
+          [
+            "rio-verde-A",
+            "Habitat",
+            "204",
+            "2026-11-01"
+          ],
+          [
+            "rio-verde-B",
+            "Cultivation",
+            "102",
+            "2026-11-01"
+          ],
+          [
+            "rio-verde-C",
+            "Built and access",
+            "34",
+            "2026-11-01"
+          ]
+        ],
+        "rejectedRows": []
+      },
+      {
+        "id": "operations",
+        "name": "Project economics",
+        "source": "Illustrative project ledger · USD",
+        "provenance": "fictional-sample",
+        "inputSha256": "2a4bc09c65761dc81becf881d7be4276d8b076dde1f8cc534a11a5463812e55d",
+        "inputCsv": "record_id,activity,amount_usd,recorded_on\nrio-verde-001,Water baseline,850,2026-11-01\nrio-verde-002,Habitat survey,1200,2026-11-02\nrio-verde-003,Field equipment,pending,2026-11-03",
+        "rules": [
+          {
+            "column": "record_id",
+            "type": "text",
+            "required": true,
+            "unique": true
+          },
+          {
+            "column": "activity",
+            "type": "text",
+            "required": true,
+            "unique": false
+          },
+          {
+            "column": "amount_usd",
+            "type": "number",
+            "required": true,
+            "unique": false
+          },
+          {
+            "column": "recorded_on",
+            "type": "date",
+            "required": true,
+            "unique": false
+          }
+        ],
+        "checks": {
+          "total": 3,
+          "passing": 2,
+          "rejected": 1,
+          "issues": [
+            {
+              "row": 4,
+              "column": "amount_usd",
+              "reason": "Expected a valid number."
+            }
+          ]
+        },
+        "headers": [
+          "record_id",
+          "activity",
+          "amount_usd",
+          "recorded_on"
+        ],
+        "passingRows": [
+          [
+            "rio-verde-001",
+            "Water baseline",
+            "850",
+            "2026-11-01"
+          ],
+          [
+            "rio-verde-002",
+            "Habitat survey",
+            "1200",
+            "2026-11-02"
+          ]
+        ],
+        "rejectedRows": [
+          [
+            "rio-verde-003",
+            "Field equipment",
+            "pending",
+            "2026-11-03"
+          ]
+        ]
+      },
+      {
+        "id": "water",
+        "name": "Water observations",
+        "source": "Illustrative field log",
+        "provenance": "fictional-sample",
+        "inputSha256": "b2b08c2a38172088c10d9b5b9b59195085d903c0cea45308a0d6e1dbe25de665",
+        "inputCsv": "observation_id,zone,soil_moisture_percent,observed_on\nrio-verde-W1,Habitat,32,2026-11-01\nrio-verde-W2,Cultivation,24,2026-11-01",
+        "rules": [
+          {
+            "column": "observation_id",
+            "type": "text",
+            "required": true,
+            "unique": true
+          },
+          {
+            "column": "zone",
+            "type": "text",
+            "required": true,
+            "unique": false
+          },
+          {
+            "column": "soil_moisture_percent",
+            "type": "number",
+            "required": true,
+            "unique": false
+          },
+          {
+            "column": "observed_on",
+            "type": "date",
+            "required": true,
+            "unique": false
+          }
+        ],
+        "checks": {
+          "total": 2,
+          "passing": 2,
+          "rejected": 0,
+          "issues": []
+        },
+        "headers": [
+          "observation_id",
+          "zone",
+          "soil_moisture_percent",
+          "observed_on"
+        ],
+        "passingRows": [
+          [
+            "rio-verde-W1",
+            "Habitat",
+            "32",
+            "2026-11-01"
+          ],
+          [
+            "rio-verde-W2",
+            "Cultivation",
+            "24",
+            "2026-11-01"
+          ]
+        ],
+        "rejectedRows": []
+      }
+    ],
+    "excludedSources": [],
+    "futureConnections": [
+      {
+        "id": "bank",
+        "name": "Financial accounts",
+        "analogy": "Plaid-style linking",
+        "status": "Not connected",
+        "requirement": "Owner authorization, provider access and account reconciliation."
+      },
+      {
+        "id": "risk",
+        "name": "Insurance evidence",
+        "analogy": "A review-ready evidence exchange",
+        "status": "Not connected",
+        "requirement": "Licensed partner, agreed evidence requirements and permitted data use."
+      },
+      {
+        "id": "satellite",
+        "name": "Connectivity & devices",
+        "analogy": "Starlink and field telemetry",
+        "status": "Not connected",
+        "requirement": "Serviceability checks and an authorized, supported telemetry source."
+      },
+      {
+        "id": "provenance",
+        "name": "Portable provenance",
+        "analogy": "Optional cryptographic receipts",
+        "status": "Not connected",
+        "requirement": "Owner-controlled identity and signed attestations. No token, title transfer or carbon credit is created."
+      }
+    ],
+    "nextActions": [
+      "Correct rejected source records and rerun checks before relying on the complete dataset.",
+      "Confirm the boundary and ask a local specialist to verify the water observations.",
+      "Agree source ownership, access, scope and acceptance criteria before any live integration."
+    ],
+    "receipt": {
+      "algorithm": "SHA-256",
+      "payloadSha256": "567960efe6bf7a7e117b2d7adea0548c3019d889b54841af90821010bad0aa15",
+      "verification": "Hash JSON.stringify of this object with the receipt field removed. This integrity checksum is not a signature, ownership proof or blockchain transaction."
+    }
+  },
+  "lakehaven": {
+    "version": "pipesxyz-property-passport-v1",
+    "mode": "fictional-sample",
+    "createdAt": "2026-11-13T00:46:55.035Z",
+    "serviceId": "pipesxyz-property-passport",
+    "property": {
+      "id": "lakehaven",
+      "name": "Lakehaven Field Station",
+      "location": "Lake District, England",
+      "acres": 86,
+      "focus": "Field research",
+      "provenance": "fictional-sample",
+      "geometry": null
+    },
+    "purpose": {
+      "id": "stewardship",
+      "label": "Regeneration"
+    },
+    "disclosure": "Fictional demonstration. Checks validate the supplied CSV structure and rules, not real-world accuracy. No account connection, underwriting, warehouse delivery, payment or customer acceptance is evidenced.",
+    "sources": [
+      {
+        "id": "land",
+        "name": "Land & habitat",
+        "source": "Illustrative land register",
+        "provenance": "fictional-sample",
+        "inputSha256": "b65aca42644a513db451f63e7bd96c2310acc373adf3fc6782818aef92a7c2c3",
+        "inputCsv": "zone_id,cover,area_acres,observed_on\nlakehaven-A,Habitat,52,2026-11-01\nlakehaven-B,Cultivation,26,2026-11-01\nlakehaven-C,Built and access,8,2026-11-01",
+        "rules": [
+          {
+            "column": "zone_id",
+            "type": "text",
+            "required": true,
+            "unique": true
+          },
+          {
+            "column": "cover",
+            "type": "text",
+            "required": true,
+            "unique": false
+          },
+          {
+            "column": "area_acres",
+            "type": "number",
+            "required": true,
+            "unique": false
+          },
+          {
+            "column": "observed_on",
+            "type": "date",
+            "required": true,
+            "unique": false
+          }
+        ],
+        "checks": {
+          "total": 3,
+          "passing": 3,
+          "rejected": 0,
+          "issues": []
+        },
+        "headers": [
+          "zone_id",
+          "cover",
+          "area_acres",
+          "observed_on"
+        ],
+        "passingRows": [
+          [
+            "lakehaven-A",
+            "Habitat",
+            "52",
+            "2026-11-01"
+          ],
+          [
+            "lakehaven-B",
+            "Cultivation",
+            "26",
+            "2026-11-01"
+          ],
+          [
+            "lakehaven-C",
+            "Built and access",
+            "8",
+            "2026-11-01"
+          ]
+        ],
+        "rejectedRows": []
+      },
+      {
+        "id": "operations",
+        "name": "Project economics",
+        "source": "Illustrative project ledger · USD",
+        "provenance": "fictional-sample",
+        "inputSha256": "3eb40d98146990c90c6139c8025ffb0c47b3e7ef377c625ab6a75763dafaa063",
+        "inputCsv": "record_id,activity,amount_usd,recorded_on\nlakehaven-001,Water baseline,850,2026-11-01\nlakehaven-002,Habitat survey,1200,2026-11-02\nlakehaven-003,Field equipment,pending,2026-11-03",
+        "rules": [
+          {
+            "column": "record_id",
+            "type": "text",
+            "required": true,
+            "unique": true
+          },
+          {
+            "column": "activity",
+            "type": "text",
+            "required": true,
+            "unique": false
+          },
+          {
+            "column": "amount_usd",
+            "type": "number",
+            "required": true,
+            "unique": false
+          },
+          {
+            "column": "recorded_on",
+            "type": "date",
+            "required": true,
+            "unique": false
+          }
+        ],
+        "checks": {
+          "total": 3,
+          "passing": 2,
+          "rejected": 1,
+          "issues": [
+            {
+              "row": 4,
+              "column": "amount_usd",
+              "reason": "Expected a valid number."
+            }
+          ]
+        },
+        "headers": [
+          "record_id",
+          "activity",
+          "amount_usd",
+          "recorded_on"
+        ],
+        "passingRows": [
+          [
+            "lakehaven-001",
+            "Water baseline",
+            "850",
+            "2026-11-01"
+          ],
+          [
+            "lakehaven-002",
+            "Habitat survey",
+            "1200",
+            "2026-11-02"
+          ]
+        ],
+        "rejectedRows": [
+          [
+            "lakehaven-003",
+            "Field equipment",
+            "pending",
+            "2026-11-03"
+          ]
+        ]
+      },
+      {
+        "id": "water",
+        "name": "Water observations",
+        "source": "Illustrative field log",
+        "provenance": "fictional-sample",
+        "inputSha256": "90d76baa2106c727a1e515e4758d2e41db15ca6886a269c7fe0ee804e7d36dfe",
+        "inputCsv": "observation_id,zone,soil_moisture_percent,observed_on\nlakehaven-W1,Habitat,32,2026-11-01\nlakehaven-W2,Cultivation,24,2026-11-01",
+        "rules": [
+          {
+            "column": "observation_id",
+            "type": "text",
+            "required": true,
+            "unique": true
+          },
+          {
+            "column": "zone",
+            "type": "text",
+            "required": true,
+            "unique": false
+          },
+          {
+            "column": "soil_moisture_percent",
+            "type": "number",
+            "required": true,
+            "unique": false
+          },
+          {
+            "column": "observed_on",
+            "type": "date",
+            "required": true,
+            "unique": false
+          }
+        ],
+        "checks": {
+          "total": 2,
+          "passing": 2,
+          "rejected": 0,
+          "issues": []
+        },
+        "headers": [
+          "observation_id",
+          "zone",
+          "soil_moisture_percent",
+          "observed_on"
+        ],
+        "passingRows": [
+          [
+            "lakehaven-W1",
+            "Habitat",
+            "32",
+            "2026-11-01"
+          ],
+          [
+            "lakehaven-W2",
+            "Cultivation",
+            "24",
+            "2026-11-01"
+          ]
+        ],
+        "rejectedRows": []
+      }
+    ],
+    "excludedSources": [],
+    "futureConnections": [
+      {
+        "id": "bank",
+        "name": "Financial accounts",
+        "analogy": "Plaid-style linking",
+        "status": "Not connected",
+        "requirement": "Owner authorization, provider access and account reconciliation."
+      },
+      {
+        "id": "risk",
+        "name": "Insurance evidence",
+        "analogy": "A review-ready evidence exchange",
+        "status": "Not connected",
+        "requirement": "Licensed partner, agreed evidence requirements and permitted data use."
+      },
+      {
+        "id": "satellite",
+        "name": "Connectivity & devices",
+        "analogy": "Starlink and field telemetry",
+        "status": "Not connected",
+        "requirement": "Serviceability checks and an authorized, supported telemetry source."
+      },
+      {
+        "id": "provenance",
+        "name": "Portable provenance",
+        "analogy": "Optional cryptographic receipts",
+        "status": "Not connected",
+        "requirement": "Owner-controlled identity and signed attestations. No token, title transfer or carbon credit is created."
+      }
+    ],
+    "nextActions": [
+      "Correct rejected source records and rerun checks before relying on the complete dataset.",
+      "Confirm the boundary and ask a local specialist to verify the water observations.",
+      "Agree source ownership, access, scope and acceptance criteria before any live integration."
+    ],
+    "receipt": {
+      "algorithm": "SHA-256",
+      "payloadSha256": "c6712853ba1301e2bab0922ec1c5182d1a6ee784c11ace6f3ad544d8fe97c490",
+      "verification": "Hash JSON.stringify of this object with the receipt field removed. This integrity checksum is not a signature, ownership proof or blockchain transaction."
+    }
+  }
+}

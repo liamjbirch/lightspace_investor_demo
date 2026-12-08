@@ -1,0 +1,15 @@
+**
+!backend/package.json
+!backend/package-lock.json
+!backend/tsconfig.json
+!backend/src/**
+!backend/migrations/*.sql
+!database/schema.sql
+!integrations/lightspace/hosted/**
+!integrations/lightspace/schema.sql
+!hosted-web.local/**
+!growth/public/**
+!growth/schema.sql
+!growth/scripts/aggregate.cjs
+!growth/scripts/interests.cjs
+!Dockerfile.lightspace

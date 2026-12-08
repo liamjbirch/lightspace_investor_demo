@@ -1,0 +1,218 @@
+{
+  "schemaVersion": "docuscout-marketplace-sample-v1",
+  "offerId": "docuscout-project-record",
+  "fictional": true,
+  "title": "From a changed brief to one accepted record",
+  "notice": "Original-engine fictional example. This archived sample is separate from the selected property and is not a current proposal, completed real work or payment.",
+  "inputs": {
+    "propertyId": "moss-house",
+    "sourceBrief": "Fictional workflow example only. Organize the evidence gaps before comparing water collection and irrigation planning options. No site assessment or measured quantities are supplied.",
+    "initialBrief": "Fictional scope: prepare water-planning options and an evidence-gap checklist for review. No installation, engineering advice or measured quantities.",
+    "acceptedBrief": "Fictional scope: prepare water-planning options, an evidence-gap checklist and a phased site-visit outline for review. No installation, engineering advice or measured quantities."
+  },
+  "record": {
+    "requestId": "followup:offer-sample:eecf71cb-c02f-4f43-945c-d84ecd9b5346",
+    "sourceOrderId": "offer-sample:eecf71cb-c02f-4f43-945c-d84ecd9b5346",
+    "propertyId": "moss-house",
+    "issuedAt": "2026-11-14T00:07:51.066Z",
+    "quote": {
+      "id": "f58beb3a-1d9f-45f4-b48c-a5e812283aa1",
+      "lines": [
+        {
+          "quantity": 1,
+          "lineTotal": 2400,
+          "unitPrice": 2400,
+          "description": "Water resilience blueprint: one planning package"
+        }
+      ],
+      "scope": "Fictional scope: prepare water-planning options, an evidence-gap checklist and a phased site-visit outline for review. No installation, engineering advice or measured quantities.",
+      "terms": "Fictional fixed-scope planning package. Demo only. No charge, booking or real work authorization. Valid for 7 days.",
+      "total": 2400,
+      "currency": "USD",
+      "provider": "Terra Water Studio (fictional)",
+      "revision": 2,
+      "subtotal": 2400,
+      "taxTotal": 0,
+      "createdAt": "2026-11-14T00:07:51.012Z",
+      "feesTotal": 0,
+      "serviceId": "water",
+      "versionId": "cf7b80c6-c119-45ae-a91b-a563c41a5cd7",
+      "exclusions": [
+        "Installation, surveying, permits and engineering advice",
+        "Verified imagery, measured quantities or site suitability",
+        "Real scheduling, payment and provider fulfillment"
+      ],
+      "validUntil": "2026-11-21T00:07:51.024Z",
+      "contentHash": "3d42b282673d9d860e690cc047f94140ba5a65cc77121f8d6c416ddc6039e0ae",
+      "deliverables": [
+        "Planning brief with phased options",
+        "Evidence gaps and site-visit checklist",
+        "Customer review of the sample planning document"
+      ],
+      "discountTotal": 0
+    },
+    "acceptance": {
+      "id": "work:followup:offer-sample:eecf71cb-c02f-4f43-945c-d84ecd9b5346",
+      "quote": {
+        "id": "f58beb3a-1d9f-45f4-b48c-a5e812283aa1",
+        "lines": [
+          {
+            "quantity": 1,
+            "lineTotal": 2400,
+            "unitPrice": 2400,
+            "description": "Water resilience blueprint: one planning package"
+          }
+        ],
+        "scope": "Fictional scope: prepare water-planning options, an evidence-gap checklist and a phased site-visit outline for review. No installation, engineering advice or measured quantities.",
+        "terms": "Fictional fixed-scope planning package. Demo only. No charge, booking or real work authorization. Valid for 7 days.",
+        "total": 2400,
+        "currency": "USD",
+        "provider": "Terra Water Studio (fictional)",
+        "revision": 2,
+        "subtotal": 2400,
+        "taxTotal": 0,
+        "createdAt": "2026-11-14T00:07:51.012Z",
+        "feesTotal": 0,
+        "serviceId": "water",
+        "versionId": "cf7b80c6-c119-45ae-a91b-a563c41a5cd7",
+        "exclusions": [
+          "Installation, surveying, permits and engineering advice",
+          "Verified imagery, measured quantities or site suitability",
+          "Real scheduling, payment and provider fulfillment"
+        ],
+        "validUntil": "2026-11-21T00:07:51.024Z",
+        "contentHash": "3d42b282673d9d860e690cc047f94140ba5a65cc77121f8d6c416ddc6039e0ae",
+        "deliverables": [
+          "Planning brief with phased options",
+          "Evidence gaps and site-visit checklist",
+          "Customer review of the sample planning document"
+        ],
+        "discountTotal": 0
+      },
+      "acceptedAt": "2026-11-14T00:07:51.075Z",
+      "propertyId": "moss-house"
+    },
+    "delivery": {
+      "id": "delivery:followup:offer-sample:eecf71cb-c02f-4f43-945c-d84ecd9b5346",
+      "title": "Water resilience planning brief (sample)",
+      "content": "SAMPLE PLANNING DOCUMENT\n\nProperty: moss-house\nSource request: offer-sample:eecf71cb-c02f-4f43-945c-d84ecd9b5346\nAccepted quote: f58beb3a-1d9f-45f4-b48c-a5e812283aa1\nDocuScout version: cf7b80c6-c119-45ae-a91b-a563c41a5cd7\nMarketplace revision: 2\n\nAGREED BRIEF\nFictional scope: prepare water-planning options, an evidence-gap checklist and a phased site-visit outline for review. No installation, engineering advice or measured quantities.\n\nPHASED PLANNING OPTIONS\n1. Confirm the boundary, permitted access and water objectives with the steward.\n2. Gather dated imagery and local records, recording coverage and uncertainty.\n3. Arrange a qualified site visit to compare collection, storage and irrigation options.\n4. Request separately priced installation proposals after measurements and permissions.\n\nDELIVERABLES\nPlanning brief with phased options\nEvidence gaps and site-visit checklist\nCustomer review of the sample planning document\n\nEXCLUSIONS\nInstallation, surveying, permits and engineering advice\nVerified imagery, measured quantities or site suitability\nReal scheduling, payment and provider fulfillment\n\nEVIDENCE LIMITS\nThe BirdEye illustration is not verified imagery. Acquisition date, cloud cover, resolution and surveyed boundary are unknown. No site-specific assessment has been performed.\n\nCOMMERCIAL RECORD\nUSD 2400.00 fictional quoted amount. Payment not connected. Collected $0. No scheduling or actual provider fulfillment.\n\nREVIEW\nConfirm this sample document reflects the accepted brief. Real implementation requires a qualified provider and verified site evidence.",
+      "contentHash": "fa329cfc622d5c10bf33410cc38ba2a1ae9b46eebf83518a3a0af47a8039f6ba",
+      "deliveredAt": "2026-11-14T00:07:51.107Z",
+      "reviewedAt": "2026-11-14T00:07:51.134Z"
+    },
+    "deliveryChecklist": [
+      {
+        "label": "Planning brief with phased options",
+        "status": "listed_for_review",
+        "basis": "Copied from the accepted scope; no independent completion assessment."
+      },
+      {
+        "label": "Evidence gaps and site-visit checklist",
+        "status": "listed_for_review",
+        "basis": "Copied from the accepted scope; no independent completion assessment."
+      },
+      {
+        "label": "Customer review of the sample planning document",
+        "status": "listed_for_review",
+        "basis": "Copied from the accepted scope; no independent completion assessment."
+      }
+    ],
+    "stage": "reviewed",
+    "paymentStatus": "not_connected",
+    "collectedCents": 0
+  },
+  "timeline": [
+    {
+      "step": "Issued first scope",
+      "at": "2026-11-14T00:07:51.002Z",
+      "revision": 1,
+      "quoteId": "5ed2b119-5ba6-4a75-b6d9-33c1110e0b7a",
+      "versionId": "db1dbf3f-63f1-409d-9924-8f291897cda4",
+      "status": "superseded"
+    },
+    {
+      "step": "Issued revised scope",
+      "at": "2026-11-14T00:07:51.066Z",
+      "revision": 2,
+      "quoteId": "f58beb3a-1d9f-45f4-b48c-a5e812283aa1",
+      "versionId": "cf7b80c6-c119-45ae-a91b-a563c41a5cd7",
+      "status": "issued"
+    },
+    {
+      "step": "Accepted exact revision",
+      "at": "2026-11-14T00:07:51.075Z",
+      "revision": 2,
+      "status": "demo_acceptance"
+    },
+    {
+      "step": "Recorded sample delivery",
+      "at": "2026-11-14T00:07:51.107Z",
+      "revision": 2,
+      "status": "sample_delivered"
+    },
+    {
+      "step": "Recorded buyer review",
+      "at": "2026-11-14T00:07:51.134Z",
+      "revision": 2,
+      "status": "demo_reviewed"
+    }
+  ],
+  "priceContext": {
+    "fictionalProviderWork": {
+      "currency": "USD",
+      "amount": 2400
+    },
+    "docuscoutServiceFee": null,
+    "status": "by_proposal",
+    "tokenAmount": null,
+    "settlementAvailable": false
+  },
+  "provenance": {
+    "originalRepository": "CodeStackSystems-com/docuscoutquotes",
+    "continuationRepository": "jamesdfinance-dev/docuscout",
+    "runtimeSource": "aba777bf54ad7929829f9157a46cf2d126cf3386",
+    "generatorRevision": "ddd16e3be723813180e99081fa9354ffa3afdfaf",
+    "generatorSha256": "f8131f80bb3e02b4d9d67134ecafc0750938b529f1990065f5dc82cb23fe44ee",
+    "sourceFiles": {
+      "backend/src/services/quotesService.ts": "3a705e1230b6b772af452d15511ce9ace52e2e62d8ab999b1889bc70b25155a5",
+      "backend/src/demo/lightspace.ts": "32091feeb693ade17d7f82841280f1fe7b355a2d10e0d31f914aae9906bca095",
+      "backend/src/demo/lightspaceHostedServer.ts": "2d10915bcd6d3afadf3a5c19a75e803e07ce214c950207ae3440a046b65e7894",
+      "integrations/lightspace/schema.sql": "fe6b6d97573ff03cfc55421319480e48c7de637f59108dee1a0e8a89aa0f0c21",
+      "integrations/lightspace/hosted/schema.sql": "64a51fcca91070d751714f14c057062a3e3adca27b8ae0430d21fbe603164813"
+    },
+    "quoteHashEncoding": "SHA-256 of JSON.stringify of the ordered public quote projection in backend/src/demo/lightspace.ts",
+    "deliveryHashEncoding": "SHA-256 of JSON.stringify of the original delivery text; artifact SHA-256 uses raw UTF-8 bytes",
+    "scenarioSha256": "3504811c91e7303fe95e38d8fdff3fbf33359dee9e7bdb14cadd8e328236ef43",
+    "reproduction": "Run generate-sample.cjs against the pinned loopback demo. UUIDs and timestamps are fresh; the scenario projection and safeguards are reproducible."
+  },
+  "checks": {
+    "originalVersionHashVerified": true,
+    "staleVersionRejected": true,
+    "acceptedScopeMutationRejected": true,
+    "repeatedAcceptanceStable": true,
+    "repeatedDeliveryStable": true,
+    "repeatedReviewStable": true,
+    "canonicalReloadMatched": true,
+    "noSettlement": true
+  },
+  "artifacts": [
+    {
+      "name": "project-record.md",
+      "mediaType": "text/markdown",
+      "content": "# Fictional project scope and delivery record\n\nGenerated through the original DocuScout engine. Provider issue, acceptance, delivery and review are simulated. No real project or payment.\n\n## Accepted scope\n\nFictional scope: prepare water-planning options, an evidence-gap checklist and a phased site-visit outline for review. No installation, engineering advice or measured quantities.\n\nMarketplace revision: 2\nOriginal quote ID: f58beb3a-1d9f-45f4-b48c-a5e812283aa1\nOriginal version ID: cf7b80c6-c119-45ae-a91b-a563c41a5cd7\nAccepted scope hash: 3d42b282673d9d860e690cc047f94140ba5a65cc77121f8d6c416ddc6039e0ae\n\n## Price context\n\nUSD 2400.00 is the fictional water-planning provider quote. DocuScout software price is unset and by proposal. No token conversion or settlement.\n\n## Delivery checklist\n\n- [ ] Planning brief with phased options\n- [ ] Evidence gaps and site-visit checklist\n- [ ] Customer review of the sample planning document\n\nChecklist items are copied from the accepted scope for review. They are not an independent completion assessment.\n\n## Scope exclusions\n\n- Installation, surveying, permits and engineering advice\n- Verified imagery, measured quantities or site suitability\n- Real scheduling, payment and provider fulfillment\n\n## Recorded trail\n\n- 2026-11-14T00:07:51.002Z: Issued first scope (superseded)\n- 2026-11-14T00:07:51.066Z: Issued revised scope (issued)\n- 2026-11-14T00:07:51.075Z: Accepted exact revision (demo_acceptance)\n- 2026-11-14T00:07:51.107Z: Recorded sample delivery (sample_delivered)\n- 2026-11-14T00:07:51.134Z: Recorded buyer review (demo_reviewed)\n\nThe sample delivery is included separately. Its buyer review is a recorded demo action, not proof that real work was performed.\n",
+      "sha256": "e4cb88b5609c2b42d1dc45817265b5b885c31a5a5ea04a009ccc7843f8d84434"
+    },
+    {
+      "name": "accepted-scope.json",
+      "mediaType": "application/json",
+      "content": "{\n  \"requestId\": \"followup:offer-sample:eecf71cb-c02f-4f43-945c-d84ecd9b5346\",\n  \"sourceOrderId\": \"offer-sample:eecf71cb-c02f-4f43-945c-d84ecd9b5346\",\n  \"propertyId\": \"moss-house\",\n  \"issuedAt\": \"2026-11-14T00:07:51.066Z\",\n  \"quote\": {\n    \"id\": \"f58beb3a-1d9f-45f4-b48c-a5e812283aa1\",\n    \"lines\": [\n      {\n        \"quantity\": 1,\n        \"lineTotal\": 2400,\n        \"unitPrice\": 2400,\n        \"description\": \"Water resilience blueprint: one planning package\"\n      }\n    ],\n    \"scope\": \"Fictional scope: prepare water-planning options, an evidence-gap checklist and a phased site-visit outline for review. No installation, engineering advice or measured quantities.\",\n    \"terms\": \"Fictional fixed-scope planning package. Demo only. No charge, booking or real work authorization. Valid for 7 days.\",\n    \"total\": 2400,\n    \"currency\": \"USD\",\n    \"provider\": \"Terra Water Studio (fictional)\",\n    \"revision\": 2,\n    \"subtotal\": 2400,\n    \"taxTotal\": 0,\n    \"createdAt\": \"2026-11-14T00:07:51.012Z\",\n    \"feesTotal\": 0,\n    \"serviceId\": \"water\",\n    \"versionId\": \"cf7b80c6-c119-45ae-a91b-a563c41a5cd7\",\n    \"exclusions\": [\n      \"Installation, surveying, permits and engineering advice\",\n      \"Verified imagery, measured quantities or site suitability\",\n      \"Real scheduling, payment and provider fulfillment\"\n    ],\n    \"validUntil\": \"2026-11-21T00:07:51.024Z\",\n    \"contentHash\": \"3d42b282673d9d860e690cc047f94140ba5a65cc77121f8d6c416ddc6039e0ae\",\n    \"deliverables\": [\n      \"Planning brief with phased options\",\n      \"Evidence gaps and site-visit checklist\",\n      \"Customer review of the sample planning document\"\n    ],\n    \"discountTotal\": 0\n  },\n  \"acceptance\": {\n    \"id\": \"work:followup:offer-sample:eecf71cb-c02f-4f43-945c-d84ecd9b5346\",\n    \"quote\": {\n      \"id\": \"f58beb3a-1d9f-45f4-b48c-a5e812283aa1\",\n      \"lines\": [\n        {\n          \"quantity\": 1,\n          \"lineTotal\": 2400,\n          \"unitPrice\": 2400,\n          \"description\": \"Water resilience blueprint: one planning package\"\n        }\n      ],\n      \"scope\": \"Fictional scope: prepare water-planning options, an evidence-gap checklist and a phased site-visit outline for review. No installation, engineering advice or measured quantities.\",\n      \"terms\": \"Fictional fixed-scope planning package. Demo only. No charge, booking or real work authorization. Valid for 7 days.\",\n      \"total\": 2400,\n      \"currency\": \"USD\",\n      \"provider\": \"Terra Water Studio (fictional)\",\n      \"revision\": 2,\n      \"subtotal\": 2400,\n      \"taxTotal\": 0,\n      \"createdAt\": \"2026-11-14T00:07:51.012Z\",\n      \"feesTotal\": 0,\n      \"serviceId\": \"water\",\n      \"versionId\": \"cf7b80c6-c119-45ae-a91b-a563c41a5cd7\",\n      \"exclusions\": [\n        \"Installation, surveying, permits and engineering advice\",\n        \"Verified imagery, measured quantities or site suitability\",\n        \"Real scheduling, payment and provider fulfillment\"\n      ],\n      \"validUntil\": \"2026-11-21T00:07:51.024Z\",\n      \"contentHash\": \"3d42b282673d9d860e690cc047f94140ba5a65cc77121f8d6c416ddc6039e0ae\",\n      \"deliverables\": [\n        \"Planning brief with phased options\",\n        \"Evidence gaps and site-visit checklist\",\n        \"Customer review of the sample planning document\"\n      ],\n      \"discountTotal\": 0\n    },\n    \"acceptedAt\": \"2026-11-14T00:07:51.075Z\",\n    \"propertyId\": \"moss-house\"\n  },\n  \"delivery\": {\n    \"id\": \"delivery:followup:offer-sample:eecf71cb-c02f-4f43-945c-d84ecd9b5346\",\n    \"title\": \"Water resilience planning brief (sample)\",\n    \"content\": \"SAMPLE PLANNING DOCUMENT\\n\\nProperty: moss-house\\nSource request: offer-sample:eecf71cb-c02f-4f43-945c-d84ecd9b5346\\nAccepted quote: f58beb3a-1d9f-45f4-b48c-a5e812283aa1\\nDocuScout version: cf7b80c6-c119-45ae-a91b-a563c41a5cd7\\nMarketplace revision: 2\\n\\nAGREED BRIEF\\nFictional scope: prepare water-planning options, an evidence-gap checklist and a phased site-visit outline for review. No installation, engineering advice or measured quantities.\\n\\nPHASED PLANNING OPTIONS\\n1. Confirm the boundary, permitted access and water objectives with the steward.\\n2. Gather dated imagery and local records, recording coverage and uncertainty.\\n3. Arrange a qualified site visit to compare collection, storage and irrigation options.\\n4. Request separately priced installation proposals after measurements and permissions.\\n\\nDELIVERABLES\\nPlanning brief with phased options\\nEvidence gaps and site-visit checklist\\nCustomer review of the sample planning document\\n\\nEXCLUSIONS\\nInstallation, surveying, permits and engineering advice\\nVerified imagery, measured quantities or site suitability\\nReal scheduling, payment and provider fulfillment\\n\\nEVIDENCE LIMITS\\nThe BirdEye illustration is not verified imagery. Acquisition date, cloud cover, resolution and surveyed boundary are unknown. No site-specific assessment has been performed.\\n\\nCOMMERCIAL RECORD\\nUSD 2400.00 fictional quoted amount. Payment not connected. Collected $0. No scheduling or actual provider fulfillment.\\n\\nREVIEW\\nConfirm this sample document reflects the accepted brief. Real implementation requires a qualified provider and verified site evidence.\",\n    \"contentHash\": \"fa329cfc622d5c10bf33410cc38ba2a1ae9b46eebf83518a3a0af47a8039f6ba\",\n    \"deliveredAt\": \"2026-11-14T00:07:51.107Z\",\n    \"reviewedAt\": \"2026-11-14T00:07:51.134Z\"\n  },\n  \"deliveryChecklist\": [\n    {\n      \"label\": \"Planning brief with phased options\",\n      \"status\": \"listed_for_review\",\n      \"basis\": \"Copied from the accepted scope; no independent completion assessment.\"\n    },\n    {\n      \"label\": \"Evidence gaps and site-visit checklist\",\n      \"status\": \"listed_for_review\",\n      \"basis\": \"Copied from the accepted scope; no independent completion assessment.\"\n    },\n    {\n      \"label\": \"Customer review of the sample planning document\",\n      \"status\": \"listed_for_review\",\n      \"basis\": \"Copied from the accepted scope; no independent completion assessment.\"\n    }\n  ],\n  \"stage\": \"reviewed\",\n  \"paymentStatus\": \"not_connected\",\n  \"collectedCents\": 0\n}\n",
+      "sha256": "8a0131ab010aa6c027ec8e3b98c6339e1cc206d970e2a496944aa017f346f26d"
+    },
+    {
+      "name": "sample-delivery.txt",
+      "mediaType": "text/plain",
+      "content": "SAMPLE PLANNING DOCUMENT\n\nProperty: moss-house\nSource request: offer-sample:eecf71cb-c02f-4f43-945c-d84ecd9b5346\nAccepted quote: f58beb3a-1d9f-45f4-b48c-a5e812283aa1\nDocuScout version: cf7b80c6-c119-45ae-a91b-a563c41a5cd7\nMarketplace revision: 2\n\nAGREED BRIEF\nFictional scope: prepare water-planning options, an evidence-gap checklist and a phased site-visit outline for review. No installation, engineering advice or measured quantities.\n\nPHASED PLANNING OPTIONS\n1. Confirm the boundary, permitted access and water objectives with the steward.\n2. Gather dated imagery and local records, recording coverage and uncertainty.\n3. Arrange a qualified site visit to compare collection, storage and irrigation options.\n4. Request separately priced installation proposals after measurements and permissions.\n\nDELIVERABLES\nPlanning brief with phased options\nEvidence gaps and site-visit checklist\nCustomer review of the sample planning document\n\nEXCLUSIONS\nInstallation, surveying, permits and engineering advice\nVerified imagery, measured quantities or site suitability\nReal scheduling, payment and provider fulfillment\n\nEVIDENCE LIMITS\nThe BirdEye illustration is not verified imagery. Acquisition date, cloud cover, resolution and surveyed boundary are unknown. No site-specific assessment has been performed.\n\nCOMMERCIAL RECORD\nUSD 2400.00 fictional quoted amount. Payment not connected. Collected $0. No scheduling or actual provider fulfillment.\n\nREVIEW\nConfirm this sample document reflects the accepted brief. Real implementation requires a qualified provider and verified site evidence.",
+      "sha256": "ba71a0e8746c1ebb31c50ee85eac643fc86edc1a0eba811f3a280a5013f01433"
+    }
+  ]
+}

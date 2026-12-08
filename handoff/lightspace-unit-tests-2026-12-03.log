@@ -1,0 +1,29 @@
+✔ provider samples retain their recorded original bytes (1.129333ms)
+✔ Bidgrove public sample preserves artifact hashes and excludes private bindings (0.257041ms)
+✔ Canopy original pack remains fictional and marketplace orders remain closed (0.160458ms)
+✔ five distinct company offers preserve property context in offer and sample links (0.379583ms)
+✔ existing property-match links retain specialist discovery while the default shows companies (0.044334ms)
+✔ DocuScout sample keeps exact accepted scope, original artifacts and closed commercial intake (0.240584ms)
+✔ all five products retain canonical proof routes and known destinations (0.726083ms)
+✔ operator and fixture journeys stay excluded after internal navigation (0.367583ms)
+✔ source attribution contains no arbitrary inbound data and preserves only known passport context (0.749959ms)
+✔ delivery actions are idempotent and retain separate property/request identity (0.349083ms)
+✔ quote acceptance rejects stale IDs and edits after quote generation (0.121375ms)
+✔ accepted quote is detached, frozen and repeat acceptance keeps one stable work identity (0.491083ms)
+✔ invalid totals and nonfinite quantities cannot produce an accepted work item (0.134125ms)
+✔ specialist delivery requires accepted scope; review and replay keep one frozen record (0.151334ms)
+✔ all six original PipesXYZ sample receipts and exact input hashes verify (0.999625ms)
+✔ passport tasks deduplicate and remain distinct from BirdEye and other properties (0.133333ms)
+✔ token simulation requires accepted work and carries no amount or settlement (0.387291ms)
+✔ simulation identity isolates property, request and exact accepted quote snapshot (0.123ms)
+✔ repeat simulation uses one identity and cannot rewrite an accepted quote (0.055333ms)
+✔ closed native vendor UI blocks all payment and order writes before network access (0.23675ms)
+ℹ tests 20
+ℹ suites 0
+ℹ pass 20
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 77.128834
+

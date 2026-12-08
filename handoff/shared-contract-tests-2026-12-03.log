@@ -1,0 +1,50 @@
+✔ exact sandbox match preserves terms and cannot authorize production or claim settlement (1.755958ms)
+✔ terms digest ignores object-key insertion order and changes with token terms (0.278125ms)
+✔ rejects different organization (0.213334ms)
+✔ rejects different buyer (0.081375ms)
+✔ rejects revised quote (0.0895ms)
+✔ rejects changed original quote hash (0.070458ms)
+✔ rejects changed scope artifact hash (0.074666ms)
+✔ rejects other accepted scope (0.073833ms)
+✔ rejects no token consent (0.102167ms)
+✔ rejects wrong consenting buyer (0.115417ms)
+✔ rejects consent before terms (0.080667ms)
+✔ rejects wrong operator account (0.076666ms)
+✔ rejects other payment intent (0.062166ms)
+✔ rejects changed terms digest (0.053625ms)
+✔ rejects duplicate reconciliation (0.05275ms)
+✔ rejects out of order observation (0.310833ms)
+✔ rejects stale provider read (0.05075ms)
+✔ rejects future provider read (0.04325ms)
+✔ rejects wrong network (0.102833ms)
+✔ rejects wrong asset (0.062458ms)
+✔ rejects wrong decimal units (0.081166ms)
+✔ rejects wrong recipient (0.095958ms)
+✔ rejects wrong payer binding (0.054958ms)
+✔ rejects underpayment (0.04675ms)
+✔ rejects overpayment (0.0465ms)
+✔ rejects refund (0.046792ms)
+✔ rejects pending payment (0.0475ms)
+✔ rejects reorganization (0.048334ms)
+✔ rejects failed payment (0.045875ms)
+✔ rejects payment before consent (0.045375ms)
+✔ rejects payment at expiry (0.047583ms)
+✔ rejects transfer claimed by another order (0.046041ms)
+✔ rejects missing transfer identity (0.056834ms)
+✔ rejects missing canonical evidence (0.093125ms)
+✔ rejects production receipt (0.038833ms)
+✔ rejects production terms (0.043417ms)
+✔ late observation can reconcile an on-time payment without reusing expired consent (0.056208ms)
+✔ amounts reject float notation, leading zeros, negatives and imprecise numbers (0.140583ms)
+✔ missing mandate fields and invalid allocation never default (0.259625ms)
+✔ normalized timestamps reject impossible dates (0.056042ms)
+✔ fee recipient requires explicit authority and remains in the token consent digest (0.060667ms)
+ℹ tests 41
+ℹ suites 0
+ℹ pass 41
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 71.481
+

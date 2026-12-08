@@ -1,0 +1,20 @@
+DocuScout dealer quote measurement checklist
+Use fictional examples or records you are authorized to handle. Do not send customer documents to the public demo.
+1. Record product identifiers, quantities, units, exclusions and price source.
+2. Time entry, price checks, corrections, approval and customer-copy preparation separately.
+3. Save the quote. Reopen it and confirm the same products, quantities and approved total.
+4. Inspect the customer copy for internal costs/margins, missing items or unclear exclusions.
+5. Repeat with another five-line request, including any setup or support effort.
+
+Baseline minutes/quote: ____
+Repeat minutes/quote including corrections: ____
+Quotes/week: ____
+Staff time value USD/hour: ____
+Monthly setup/support minutes: ____
+Output approved by: ____
+What remains manual: ____
+
+Monthly hours hypothesized saved = quotes/week * 52/12 * minutes saved/60.
+Subtract setup, training and support time. Time value is not revenue.
+Estimate your workflow: https://lightspace-docuscout-demo.fly.dev/docuscout/?utm_source=dealer-guide&utm_medium=guide&utm_campaign=dealer-workflow
+Fictional outputs and pilot interest only. No live subscription or charge.

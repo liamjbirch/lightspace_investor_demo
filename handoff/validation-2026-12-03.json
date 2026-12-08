@@ -1,0 +1,92 @@
+{
+  "date": "2026-12-03",
+  "node": "v24.22.3",
+  "dependency_method": "Existing local node_modules from source repositories temporarily linked; no fresh npm ci or dependency audit.",
+  "checks": [
+    {
+      "check": "lightspace-static-build",
+      "directory": "lightspace-app",
+      "command": [
+        "npm",
+        "run",
+        "build"
+      ],
+      "exit_code": 0,
+      "environment_overrides": {}
+    },
+    {
+      "check": "lightspace-hosted-build",
+      "directory": "lightspace-app",
+      "command": [
+        "npm",
+        "run",
+        "build:hosted"
+      ],
+      "exit_code": 0,
+      "environment_overrides": {}
+    },
+    {
+      "check": "lightspace-unit-tests",
+      "directory": "lightspace-app",
+      "command": [
+        "node",
+        "--test",
+        "test/contribution-fixtures.test.ts",
+        "test/distribution.test.ts",
+        "test/marketplace-model.test.ts",
+        "test/passport.test.ts",
+        "test/token-payment.test.ts"
+      ],
+      "exit_code": 0,
+      "environment_overrides": {}
+    },
+    {
+      "check": "connected-backend-build",
+      "directory": "connected-demo-backend/backend",
+      "command": [
+        "npm",
+        "run",
+        "build"
+      ],
+      "exit_code": 0,
+      "environment_overrides": {}
+    },
+    {
+      "check": "native-backend-build",
+      "directory": "experimental-native-pilot/backend",
+      "command": [
+        "npm",
+        "run",
+        "build"
+      ],
+      "exit_code": 0,
+      "environment_overrides": {}
+    },
+    {
+      "check": "native-frontend-build",
+      "directory": "experimental-native-pilot",
+      "command": [
+        "npm",
+        "run",
+        "build"
+      ],
+      "exit_code": 0,
+      "environment_overrides": {
+        "VITE_API_GATEWAY_URL_PROD": "/api"
+      }
+    },
+    {
+      "check": "shared-contract-tests",
+      "directory": "platform-contract",
+      "command": [
+        "node",
+        "--test",
+        "test/native-payment-contract.test.ts"
+      ],
+      "exit_code": 0,
+      "environment_overrides": {}
+    }
+  ],
+  "database_suites_rerun": false,
+  "browser_journey_rerun": false
+}

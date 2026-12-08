@@ -1,0 +1,39 @@
+# Original DocuScout customer delivery files
+
+November 20, 2026. Draft implementation on accepted first-order UI commit `a156dee3ce77771802df4d5d0db58a9b7daf2f43`. Local fictional acceptance only. Production payment construction remains closed. No deployment, token issuance, account provisioning, provider purchase or funds movement is included.
+
+## Delivered output
+
+An authenticated, enrolled buyer can download a real PDF, CSV or JSON for the delivered original quote and its delivered included correction. The existing customer HTML remains available. The correction preserves the original order, quote, payment and delivery linkage and creates no additional charge. The new buttons appear in the existing first-order and correction screens, including 390px mobile.
+
+Each format uses the original frozen customer projection. PDF renders the exact stored customer HTML with print styles and an escaped appendix containing order, quote, version, revision, scope hashes, original customer artifact hash, accepted brief and correction identifiers/request where applicable. The canonical stored HTML and hash are never modified. It is an actual `application/pdf` attachment beginning with `%PDF-`, with selectable text and page numbers, not a print dialog or renamed HTML.
+
+The prior `src/services/pdfService.ts` opens a browser print dialog. The prior `src/services/bulkOperations.ts` exports customer email, tier, margin and broad item/metadata records. Those paths are unsuitable for an order-bound customer download. This increment reuses the original saved customer renderer and explicit customer projection, plus RFC 4180 quoting, without invoking the broad helpers. Costs, margins, internal rules, contact details and other quotes are excluded by an explicit field allowlist.
+
+## Portable data and precision
+
+Both data formats include quote/version/revision, order/correction IDs, currency, customer name, quote number, status, creation timestamp, original and current scope hashes, customer artifact hash, brief and correction request. Every line includes its recorded position, product name, SKU, quantity, unit price, discount and total. Every saved summary amount is included: subtotal, discount, tax, fees and total. No prices are recomputed or rounded to the currency's default precision. Decimal strings use the exact numeric values in the accepted projection; they cannot recover precision already lost before that projection was saved. Original database item IDs are not in the accepted customer projection, so the export retains line position and SKU instead of fetching or inventing IDs.
+
+JSON uses schema `docuscout.customer-lines.v1`, decimal strings and explicit nulls. It is the preferred unprefixed machine interchange format. CSV is UTF-8 with a BOM, quoted cells, doubled embedded quotes and CRLF record separators. Embedded Unicode, commas, newlines, quotes and leading zeroes are retained. Every CSV data cell has exactly one added leading apostrophe, including numeric and identifier fields. This keeps formula-like values inert when opened as spreadsheet text. Machine readers parse CSV first and then remove exactly one leading apostrophe from each data cell; never trim it. An original leading apostrophe therefore becomes two in the file. Nullable fields use empty CSV text; JSON preserves null versus empty. Re-saving through a spreadsheet can change its interpretation, so use the downloaded JSON for exact interchange.
+
+## Release checks and runtime
+
+The format endpoints call the existing original or correction download service before generation and again immediately before sending bytes. Both reads verify current original user/organization and enrollment, exact accepted original/amendment scope, delivered state, canonical payment, settlement, adverse holds and refund state. The second read must also match the frozen source and customer artifact hash. A refund arriving during rendering yields a JSON error without PDF bytes. Existing reconciliation can persist an adverse hold; exports never create a paid, delivered, reviewed or new-charge transition.
+
+Responses are attachments with `no-store`, `nosniff` and restrictive content policy. PDF uses the already pinned Playwright 1.64.1 moved into runtime dependencies. Chromium runs locally, one render per process, with JavaScript and service workers disabled and all page requests blocked. Rendering accepts at most 256 KiB of frozen HTML and 8 MiB of PDF output. Browser launch has a ten-second deadline, followed by a fifteen-second browser close deadline. Busy or unavailable rendering produces a retryable 503, while the delivered quote and JSON/CSV remain intact. No external PDF service is used.
+
+`Dockerfile.restoration` installs the matching Chromium headless shell and required fonts/libraries and retains nonroot UID 1000. The CI workflow renders a PDF from the built production image with `--network none`. This renderer smoke is separate from order authorization acceptance. Local testing uses the explicitly selected installed Chromium; production image execution must also pass CI. The larger image and browser memory requirement still require capacity validation before any deployment within the existing hosting budget.
+
+## Acceptance
+
+`export-evidence/acceptance.json` contains 75 passing stages on fresh isolated PostgreSQL: the prior 65 native/correction/first-order stages plus ten export stages. Backend and frontend builds and targeted frontend lint passed. The receipt hashes the tested source and packaged artifacts. Six actual browser-downloaded PDFs contain eighteen pages. Every page was rendered with Poppler and visually inspected for readable text, complete amounts, page breaks, repeated table headings and scope continuation. Each PDF was independently opened/extracted with pypdf and inspected with pdfinfo. The ten-line originals and corrections include long text, Unicode and fractional JPY. Their full scope remains present over five pages each.
+
+The browser journeys use the built original React app, original JWT authentication, original database/service and actual local HTTP at 1440px and 390px. No browser API responses are mocked. Independent CSV parsing removes the documented one-character guard and compares every field with the frozen customer projection. JSON is parsed and compared directly. Internal-cost, rules and contact sentinels must be absent. Downloaded bytes/MIME, repeat downloads, restart, wrong user/tenant/provider, pending payment, stale original/correction, adverse observations and refund holds are covered. A missing renderer is recoverable and does not change delivery/payment records.
+
+The mid-render refund test is explicitly a router-level deterministic renderer seam with a fixture actor; it is not an end-to-end JWT journey. The actual refund service changes the database between the two release checks, and the real renderer runs before the final denial. Browser samples separately use the original JWT path. The production provider stays unconditionally closed throughout.
+
+Run the complete built harness with `NATIVE_BROWSER_ACCEPTANCE=1`; `NATIVE_EXPORT_ONLY=1` selects focused export follow-up. Optional `DOCUSCOUT_PDF_CHROMIUM_PATH` selects a local installed browser for PDF generation; `NATIVE_CHROMIUM_PATH` selects the browser test runner. `NATIVE_PDF_PYTHON` can select Python with pypdf. CI installs Poppler/pypdf and preserves PDFs, rendered pages and screenshots as artifacts.
+
+## Remaining launch gates
+
+Account/enrollment provisioning, private catalog intake, 30-day retrieval, SLA tracking and audited recovery remain separate work. Real issuer/operator/security acceptance, buyer consent, actual asset/quantity/wallets, acquisition/redemption/refund terms and James's final exact-version live-order packet approval remain required. The $100 gas reserve is conditional with $0 released. The previously sent Maryn message is not repeated.

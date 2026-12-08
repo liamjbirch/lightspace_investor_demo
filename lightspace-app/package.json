@@ -1,0 +1,36 @@
+{
+  "name": "lightspace-investor-demo",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 4173",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 4173",
+    "demo:start": "node scripts/local-preview.mjs start",
+    "demo:stop": "node scripts/local-preview.mjs stop",
+    "export:walkthrough": "tsc -b && node scripts/export-walkthrough.mjs",
+    "build:docuscout": "tsc -b && vite build --mode docuscout --outDir .local/docuscout-dist",
+    "preview:docuscout": "vite preview --outDir .local/docuscout-dist --host 127.0.0.1 --port 4185",
+    "demo:docuscout:start": "node scripts/local-preview.mjs start --docuscout",
+    "demo:docuscout:stop": "node scripts/local-preview.mjs stop --docuscout",
+    "build:hosted": "tsc -b && vite build --mode docuscout-hosted --outDir .local/hosted-dist",
+    "build:pilot": "tsc -b && vite build --mode pilot --base /lightspace/ --outDir .local/pilot-dist"
+  },
+  "dependencies": {
+    "@fontsource/cormorant-garamond": "^5.2.8",
+    "@fontsource/dm-sans": "^5.2.8",
+    "lucide-react": "^0.468.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-router-dom": "^7.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^5.0.0",
+    "typescript": "~5.9.3",
+    "vite": "^7.2.0"
+  }
+}

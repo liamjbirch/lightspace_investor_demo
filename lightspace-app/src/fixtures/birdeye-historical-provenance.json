@@ -1,0 +1,121 @@
+{
+  "fieldUuid": "00000000-0000-4000-8000-000000000001",
+  "name": "Recovery sample | Washington field",
+  "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          -119.774,
+          47.18
+        ],
+        [
+          -119.759,
+          47.18
+        ],
+        [
+          -119.759,
+          47.19
+        ],
+        [
+          -119.774,
+          47.19
+        ],
+        [
+          -119.774,
+          47.18
+        ]
+      ]
+    ]
+  },
+  "source": "Public Sentinel-2 L2A via Earth Search / AWS Open Data",
+  "sampleBoundary": true,
+  "observations": [
+    {
+      "date": "2025-08-21",
+      "sceneID": "S2B_10TGT_20250821_0_L2A",
+      "validPixelFraction": 1,
+      "indices": {
+        "NDVI": {
+          "min": -0.27337519090446294,
+          "max": 0.9423511026219832,
+          "mean": 0.6984882278255443,
+          "median": 0.883545844411775,
+          "validPixels": 16384
+        },
+        "NDRE": {
+          "min": -0.521690767519466,
+          "max": 0.7979969444915974,
+          "mean": 0.5545039917109001,
+          "median": 0.7319141259245897,
+          "validPixels": 16384
+        },
+        "NDMI": {
+          "min": -0.6747352496217851,
+          "max": 0.563056980826357,
+          "mean": 0.30154687750419684,
+          "median": 0.489237073478256,
+          "validPixels": 16384
+        },
+        "MSAVI": {
+          "min": -0.06785629605094445,
+          "max": 0.8717577239840102,
+          "mean": 0.5648779739589425,
+          "median": 0.7510004009626323,
+          "validPixels": 16384
+        },
+        "RECI": {
+          "min": -0.685672514619883,
+          "max": 7.900840336134454,
+          "mean": 4.044320173315755,
+          "median": 5.460296096904441,
+          "validPixels": 16384
+        }
+      }
+    },
+    {
+      "date": "2025-08-11",
+      "sceneID": "S2B_10TGT_20250811_0_L2A",
+      "validPixelFraction": 1,
+      "indices": {
+        "NDVI": {
+          "min": -0.26667698498684417,
+          "max": 0.9522681110358835,
+          "mean": 0.7110404001086685,
+          "median": 0.9054016597507561,
+          "validPixels": 16384
+        },
+        "NDRE": {
+          "min": -0.4696261682242991,
+          "max": 0.8171852329517976,
+          "mean": 0.5706941388408413,
+          "median": 0.7685245607742472,
+          "validPixels": 16384
+        },
+        "NDMI": {
+          "min": -0.6659308314937454,
+          "max": 0.559331249150469,
+          "mean": 0.3018410237351279,
+          "median": 0.4970194579916254,
+          "validPixels": 16384
+        },
+        "MSAVI": {
+          "min": -0.0761581301003822,
+          "max": 0.8806064118141488,
+          "mean": 0.5797192858691849,
+          "median": 0.7742403887132863,
+          "validPixels": 16384
+        },
+        "RECI": {
+          "min": -0.6391096979332274,
+          "max": 8.940035273368606,
+          "mean": 4.802213354043668,
+          "median": 6.640225546390791,
+          "validPixels": 16384
+        }
+      }
+    }
+  ],
+  "analysis": "Vegetation indices only; no change detection or agronomic recommendation",
+  "observationCount": 2
+}

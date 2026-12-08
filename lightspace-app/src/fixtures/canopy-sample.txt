@@ -1,0 +1,42 @@
+FICTIONAL AMAZON EXAMPLE ONLY
+This ASIN and Store are demonstration placeholders. No live page was fetched or changed.
+
+CANOPY AMAZON LISTING REPAIR PACK
+Marketplace: amazon.com
+Source: https://www.amazon.com/dp/B0CNDEMO01
+ASIN: B0CNDEMO01
+Audit: 2026-10-30T00:00:00.000Z
+Source fingerprint: ebffb45d97ec41d2a69fac364c83c4f97d74c386a1dcb3faef60baa36e2a0fe6
+
+SELLER-CONFIRMED EDITS
+Canopy Demo Oak Side Table
+
+Illustrative product for a controlled audit demonstration.
+
+1. Oak side table for living spaces.
+
+2. A compact surface for everyday items.
+
+Image / A+ / experience brief: Review main-image requirements. Use authorized assets and a factual feature module in A+ if eligible.
+
+PRIORITIZED REVIEW
+Feature bullets repeat
+#feature-bullets: Oak side table for living spaces. | Oak side table for living spaces.
+Use each bullet to answer a different buyer question, using verified facts.
+Main product image was not found
+#landingImage / #imgBlkFront / #main-image: No captured image
+Check the selected ASIN image gallery and category image requirements in Seller Central.
+Review the A+ content opportunity
+#aplus / #aplus_feature_div / .aplus-v2: Not detected
+If eligible, use A+ Content Manager for verified feature modules, comparison content, and a brand story. Review desktop and mobile previews.
+
+IMPLEMENTATION
+1. Confirm marketplace, selected child ASIN, product type, and authority in Seller Central. Preserve the current listing fields before editing.
+2. Review the confirmed title, bullets, and description against the current category requirements. These fields are an editing draft, not an upload feed or API payload.
+3. Review the main image and gallery in Seller Central. Check image rules and mobile legibility; this audit does not inspect pixels or certify compliance.
+4. If eligible, use A+ Content Manager to turn the confirmed brief into feature, comparison, and brand-story modules. Use verified facts and appropriate assets; preview on mobile and desktop.
+5. Submit the edits. Amazon determines the shared detail page content; verify the published contribution before claiming the repair is live.
+Return to this order and paste an updated capture for the included verification scan. A failed scan preserves the credit.
+
+SCOPE
+One captured Amazon page, confirmed copy and destinations, an implementation checklist, and one static-source verification. No Seller Central access, automatic publishing, offer-price editing, ad management, ranking promises, or sales attribution.

@@ -1,0 +1,19 @@
+{
+  "pdf_pages": 3,
+  "pdf_text_checked": true,
+  "pdf_pages_visually_inspected": [
+    1,
+    2,
+    3
+  ],
+  "quote_lines": 10,
+  "csv_json_lines_and_summaries_match": true,
+  "private_cost_contact_fields_absent": true,
+  "visual_screens_reviewed": [
+    "csv-result-51.png",
+    "07-delivered-phone.png",
+    "08-unauthorized-phone.png"
+  ],
+  "no_horizontal_overflow_phone": true,
+  "new_dependency_installations": false
+}

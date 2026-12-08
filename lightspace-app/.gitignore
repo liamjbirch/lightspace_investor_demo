@@ -1,0 +1,13 @@
+node_modules/
+dist/
+exports/
+.local/
+references/
+*.pdf
+.env*
+!.env.example
+playwright-report/
+test-results/
+.DS_Store
+
+*.tsbuildinfo

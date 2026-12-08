@@ -1,0 +1,63 @@
+{
+  "preparedDate": "2026-11-13",
+  "sourceRevision": "59bf79f23cf0a799d24ec6879a995356f5134184",
+  "generator": "src/amazon-sample.mjs: amazonSample(listing), using auditHtml, confirmFacts and buildPack",
+  "sample": {
+    "mode": "fictional",
+    "sourceCaptureDate": "2026-10-30T00:00:00.000Z",
+    "generatedAt": "2026-11-13T15:45:18.501Z",
+    "beforeFindings": [
+      "amazon-bullets-duplicate",
+      "amazon-image-missing",
+      "amazon-aplus-review"
+    ],
+    "afterFindingCount": 0,
+    "packSha256": "b38e3de1d9f249aecad02ccb512c04958326ceb1a0f4196aa3d442124550cc6b",
+    "liveStoreChanged": false
+  },
+  "publicReadback": {
+    "checkedAt": "2026-11-13T15:45:18.501Z",
+    "checks": [
+      {
+        "path": "/pricing",
+        "status": 200,
+        "htmlSha256": "82574e6977a6e4cea418cdcd2d2aab5acc8820bbe071ffe4b3fe1a94f614781b"
+      },
+      {
+        "path": "/terms",
+        "status": 200,
+        "htmlSha256": "2c3c89d0ee635ad7688a772609ca195701d7d491deca692fcdd9435f45948d84"
+      },
+      {
+        "path": "/page-audit",
+        "status": 200,
+        "htmlSha256": "3efed827acfe28d25dcac8f830b89882eb6d63161877ee7823f4b4f1d9675117"
+      },
+      {
+        "path": "/amazon",
+        "status": 200,
+        "htmlSha256": "e743f2f2b4c8d1628e3cc78698e8bf539ceea12e3856c17238dc6f2bd53def19"
+      },
+      {
+        "path": "/sample/amazon/listing",
+        "status": 200,
+        "htmlSha256": "df577f072fd82e3017b096595d2cb94b1140c65f1a74357a8ca04c6c9e9ffb0c"
+      }
+    ],
+    "checkoutCreated": false,
+    "paymentTaken": false
+  },
+  "marketplacePublished": false,
+  "productionChanged": false,
+  "lightspaceSourceChanged": false,
+  "previewValidation": {
+    "browser": "Chrome",
+    "viewportWidth": 1512,
+    "documentWidth": 1512,
+    "horizontalOverflow": false,
+    "sampleLinkOpened": true,
+    "sampleLabelObserved": "FICTIONAL AMAZON EXAMPLE ONLY",
+    "mobileBrowserTested": false,
+    "metadataAndLocalLinksValidated": true
+  }
+}
