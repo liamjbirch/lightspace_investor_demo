@@ -18,9 +18,14 @@ const Router = portable ? HashRouter : BrowserRouter;
 if (portable && !window.location.hash.startsWith("#/")) {
   window.history.replaceState(null, "", "#/");
 }
+const baseUrl = import.meta.env.BASE_URL;
+const routerProps =
+  !portable && baseUrl && baseUrl !== "/"
+    ? { basename: baseUrl.replace(/\/$/, "") }
+    : {};
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
-    <Router>
+    <Router {...routerProps}>
       {import.meta.env.MODE === "pilot" ? (
         <Pilot />
       ) : (

@@ -315,4 +315,7 @@ export const money = (n: number | null) =>
 const portableImages: Record<string, string> = JSON.parse(
   document.getElementById("portable-images")?.textContent || "{}",
 );
-export const imagePath = (p: string) => portableImages[p] || `/images/${p}`;
+const baseUrl =
+  (typeof import.meta !== "undefined" && import.meta.env?.BASE_URL) || "/";
+export const imagePath = (p: string) =>
+  portableImages[p] || `${baseUrl}images/${p}`;
